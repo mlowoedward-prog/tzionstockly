@@ -48,24 +48,68 @@
   .sidebar .who button:hover { background:#334155; }
 
   .main { flex:1; padding:22px; overflow-y:auto; max-width:100%; }
-  .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:10px; }
-  .topbar h1 { font-size:21px; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:12px; }
+  .topbar-left { display:flex; align-items:center; gap:16px; flex-wrap:wrap; flex:1; }
+  .topbar h1 { font-size:21px; white-space:nowrap; }
   .scan-box { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
-  .scan-box input { width:250px; max-width:100%; }
+  .scan-box input { width:310px; max-width:100%; }
+  .topbar-right { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
 
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin-bottom:22px; }
-  .card { background:#fff; border-radius:10px; padding:16px; box-shadow:0 1px 3px rgba(0,0,0,.07); }
-  .card .label { font-size:11px; color:#6b7280; text-transform:uppercase; letter-spacing:.5px; }
-  .card .value { font-size:22px; font-weight:700; margin-top:4px; }
-  .card .sub-val { font-size:11.5px; color:#64748b; margin-top:3px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:14px; margin-bottom:18px; }
+  .card { background:#fff; border-radius:10px; padding:16px; box-shadow:0 1px 3px rgba(0,0,0,.07); border:1px solid #f1f5f9; }
+  .card .label { font-size:11px; color:#6b7280; text-transform:uppercase; letter-spacing:.5px; font-weight:600; }
+  .card .value { font-size:22px; font-weight:700; margin-top:4px; font-variant-numeric:tabular-nums; }
+  .card .sub-val { font-size:11.5px; color:#64748b; margin-top:5px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
   .card.warn .value { color:#dc2626; }
   .card.good .value { color:#16a34a; }
   .card.blue .value { color:#2563eb; }
+  .trend { display:inline-flex; align-items:center; gap:3px; padding:2px 7px; border-radius:99px; font-size:11px; font-weight:700; }
+  .trend.up { background:#dcfce7; color:#15803d; }
+  .trend.down { background:#fee2e2; color:#b91c1c; }
+  .trend.flat { background:#f1f5f9; color:#475569; }
+
+  /* Control Panel Filter Bar */
+  .control-bar {
+    background:#fff;
+    border-radius:10px;
+    box-shadow:0 1px 3px rgba(0,0,0,.07);
+    border:1px solid #e2e8f0;
+    padding:12px 16px;
+    margin-bottom:20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .control-group { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .control-group label { font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase; letter-spacing:.4px; white-space:nowrap; }
+  .control-bar input[type=text], .control-bar select { padding:7px 10px; font-size:13px; }
 
   .panel { background:#fff; border-radius:10px; box-shadow:0 1px 3px rgba(0,0,0,.07); padding:16px; margin-bottom:22px; overflow-x:auto; }
   .panel-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:10px; }
+  .panel-title-wrap { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
   .panel-header h2 { font-size:15px; }
   .panel-tools { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+
+  .date-filter-bar {
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:#f8fafc;
+    border:1px solid #e2e8f0;
+    padding:4px 8px;
+    border-radius:8px;
+    flex-wrap:wrap;
+  }
+  .date-filter-bar label { font-size:12px; font-weight:600; color:#334155; white-space:nowrap; }
+  .date-filter-bar input.ddmmyyyy-input {
+    width:118px;
+    padding:5px 8px;
+    font-size:12.5px;
+    font-family:monospace;
+    letter-spacing:.3px;
+  }
 
   .pill-tabs { display:inline-flex; background:#f1f5f9; padding:3px; border-radius:8px; gap:2px; }
   .pill-tab { padding:5px 11px; border-radius:6px; font-size:12px; font-weight:600; color:#475569; background:transparent; border:none; cursor:pointer; }
@@ -83,11 +127,27 @@
   .btn-out:hover { background:#fecaca; }
   .btn-neutral { background:#f1f5f9; color:#334155; }
   .btn-neutral:hover { background:#e2e8f0; }
+  .btn-export {
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    padding:4px 8px;
+    font-size:11.5px;
+    font-weight:600;
+    background:#f8fafc;
+    color:#334155;
+    border:1px solid #cbd5e1;
+    border-radius:6px;
+  }
+  .btn-export:hover { background:#e2e8f0; color:#0f172a; }
 
   table { width:100%; border-collapse:collapse; font-size:13.5px; }
-  th { text-align:left; padding:9px 7px; color:#6b7280; font-size:11px; text-transform:uppercase; border-bottom:2px solid #e5e7eb; white-space:nowrap; }
-  td { padding:9px 7px; border-bottom:1px solid #f1f5f9; vertical-align:middle; }
+  th { text-align:left; padding:9px 8px; color:#6b7280; font-size:11px; text-transform:uppercase; border-bottom:2px solid #e5e7eb; white-space:nowrap; }
+  td { text-align:left; padding:9px 8px; border-bottom:1px solid #f1f5f9; vertical-align:middle; }
+  th.num, td.num { text-align:right !important; font-variant-numeric:tabular-nums; white-space:nowrap; }
   tr:hover td { background:#f8fafc; }
+  tr.clickable-row { cursor:pointer; transition:background .12s ease; }
+  tr.clickable-row:hover td { background:#f0fdf4 !important; }
   .tag { padding:2px 8px; border-radius:11px; font-size:10.5px; font-weight:600; white-space:nowrap; display:inline-block; }
   .tag.ok { background:#dcfce7; color:#15803d; }
   .tag.low { background:#fef9c3; color:#a16207; }
@@ -95,10 +155,38 @@
   .muted { color:#94a3b8; font-size:12px; }
   .empty { text-align:center; color:#94a3b8; padding:26px; font-size:14px; }
 
+  /* Pagination */
+  .pagination {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-top:12px;
+    margin-top:8px;
+    border-top:1px solid #e2e8f0;
+    flex-wrap:wrap;
+    gap:10px;
+    font-size:12.5px;
+    color:#475569;
+  }
+  .page-controls { display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
+  .page-btn {
+    padding:5px 10px;
+    border:1px solid #cbd5e1;
+    background:#fff;
+    color:#334155;
+    border-radius:6px;
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+  }
+  .page-btn:hover:not(:disabled) { background:#f1f5f9; }
+  .page-btn.active { background:#0f172a; color:#fff; border-color:#0f172a; }
+  .page-btn:disabled { opacity:.45; cursor:not-allowed; }
+
   /* Modal */
   .modal-bg { display:none; position:fixed; inset:0; background:rgba(0,0,0,.45); align-items:center; justify-content:center; z-index:100; padding:16px; }
   .modal-bg.show { display:flex; }
-  .modal { background:#fff; border-radius:12px; padding:22px; width:400px; max-width:95vw; max-height:90vh; overflow-y:auto; }
+  .modal { background:#fff; border-radius:12px; padding:22px; width:420px; max-width:95vw; max-height:90vh; overflow-y:auto; }
   .modal h3 { margin-bottom:4px; font-size:17px; }
   .modal .sub { font-size:12px; color:#6b7280; margin-bottom:14px; }
   .modal label { display:block; font-size:12px; color:#6b7280; margin:10px 0 4px; font-weight:500; }
@@ -106,6 +194,51 @@
   .modal-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   .modal-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:18px; }
   .btn-cancel { background:#f1f5f9; color:#334155; }
+  .col-toggle-list { display:flex; flex-direction:column; gap:8px; margin-top:8px; }
+  .col-toggle-item { display:flex; align-items:center; gap:10px; padding:8px 10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; cursor:pointer; font-size:13px; font-weight:500; color:#1e293b; }
+  .col-toggle-item input { width:16px !important; height:16px; accent-color:#22c55e; }
+
+  /* Side-Drawer for Sale Receipt Details */
+  .drawer-bg { display:none; position:fixed; inset:0; background:rgba(15,23,42,.45); z-index:150; justify-content:flex-end; }
+  .drawer-bg.show { display:flex; }
+  .drawer {
+    background:#fff;
+    width:400px;
+    max-width:92vw;
+    height:100%;
+    box-shadow:-8px 0 28px rgba(0,0,0,.18);
+    display:flex;
+    flex-direction:column;
+    animation:slideInRight .2s ease-out;
+  }
+  @keyframes slideInRight {
+    from { transform:translateX(100%); }
+    to { transform:translateX(0); }
+  }
+  .drawer-header {
+    padding:16px 20px;
+    border-bottom:1px solid #e2e8f0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#0f172a;
+    color:#fff;
+  }
+  .drawer-header h3 { font-size:16px; }
+  .drawer-body { padding:20px; overflow-y:auto; flex:1; }
+  .drawer-footer { padding:14px 20px; border-top:1px solid #e2e8f0; display:flex; gap:8px; justify-content:flex-end; background:#f8fafc; }
+  .receipt-box {
+    border:1px dashed #94a3b8;
+    border-radius:10px;
+    padding:16px;
+    background:#fffdf9;
+    font-size:13px;
+  }
+  .receipt-head { text-align:center; border-bottom:1px dashed #cbd5e1; padding-bottom:12px; margin-bottom:12px; }
+  .receipt-head h4 { font-size:16px; color:#0f172a; margin-bottom:2px; }
+  .receipt-line { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid #f1f5f9; gap:10px; }
+  .receipt-line span:last-child { font-weight:600; text-align:right; font-variant-numeric:tabular-nums; }
+  .receipt-total { display:flex; justify-content:space-between; padding:12px 0 4px; font-size:16px; font-weight:800; color:#15803d; border-top:2px solid #0f172a; margin-top:8px; font-variant-numeric:tabular-nums; }
 
   /* Toast */
   .toast { position:fixed; bottom:18px; right:18px; background:#0f172a; color:#fff; padding:10px 16px; border-radius:8px; font-size:13px; box-shadow:0 6px 20px rgba(0,0,0,.25); z-index:200; opacity:0; transform:translateY(10px); transition:all .25s ease; pointer-events:none; }
@@ -189,6 +322,9 @@
 
   body.is-mobile .main { padding:14px 12px 24px; }
   body.is-mobile .topbar { flex-direction:column; align-items:stretch; gap:10px; margin-bottom:14px; }
+  body.is-mobile .topbar-left { flex-direction:column; align-items:stretch; gap:8px; }
+  body.is-mobile .topbar-right { width:100%; display:flex; gap:8px; }
+  body.is-mobile .topbar-right .btn-export { flex:1; justify-content:center; padding:8px 10px; font-size:12.5px; }
   body.is-mobile .topbar h1 { font-size:19px; }
   body.is-mobile .scan-box { width:100%; display:flex; gap:6px; }
   body.is-mobile .scan-box input { flex:1; width:auto; font-size:16px; padding:10px 12px; }
@@ -198,14 +334,22 @@
   body.is-mobile .card { padding:12px 14px; }
   body.is-mobile .card .value { font-size:18px; }
 
+  body.is-mobile .control-bar { flex-direction:column; align-items:stretch; padding:12px; gap:10px; }
+  body.is-mobile .control-group { width:100%; }
+  body.is-mobile .control-group select,
+  body.is-mobile .control-group input[type=text] { flex:1; width:100%; font-size:14px; }
+
   body.is-mobile .panel { padding:12px; margin-bottom:16px; }
   body.is-mobile .panel-header { flex-direction:column; align-items:stretch; gap:8px; }
   body.is-mobile .panel-tools { width:100%; flex-direction:column; align-items:stretch; }
-  body.is-mobile .panel-tools input,
-  body.is-mobile .panel-tools select,
-  body.is-mobile .panel-tools button { width:100%; font-size:15px; padding:10px 12px; }
+  body.is-mobile .panel-tools > input,
+  body.is-mobile .panel-tools > select,
+  body.is-mobile .panel-tools > button { width:100%; font-size:15px; padding:10px 12px; }
+  body.is-mobile .date-filter-bar { width:100%; justify-content:space-between; padding:6px 10px; }
+  body.is-mobile .date-filter-bar input.ddmmyyyy-input { flex:1; width:auto; font-size:14px; }
   body.is-mobile .pill-tabs { width:100%; display:flex; }
   body.is-mobile .pill-tab { flex:1; text-align:center; padding:8px 6px; }
+  body.is-mobile .drawer { width:100%; max-width:100vw; }
 
   /* Transform Tables into Touch Cards on Mobile */
   body.is-mobile table.resp-table thead { display:none; }
@@ -338,10 +482,16 @@
 
   <div class="main">
     <div class="topbar">
-      <h1 id="viewTitle">Overview</h1>
-      <div class="scan-box" id="scanBox">
-        <input type="text" id="scanInput" placeholder="Scan barcode / SKU or item name to sell...">
-        <button class="btn-primary" onclick="handleScan()">Sell</button>
+      <div class="topbar-left">
+        <h1 id="viewTitle">Overview</h1>
+        <div class="scan-box" id="scanBox">
+          <input type="text" id="scanInput" placeholder="Scan barcode / SKU or item name to sell...">
+          <button class="btn-primary" onclick="handleScan()">Sell</button>
+        </div>
+      </div>
+      <div class="topbar-right" id="topbarExports">
+        <button class="btn-export" onclick="exportCurrentViewCSV()" title="Export current view to CSV">📥 Export CSV</button>
+        <button class="btn-export" onclick="exportCurrentViewPDF()" title="Download printable PDF report">📄 Download PDF</button>
       </div>
     </div>
     <div id="views"></div>
@@ -358,6 +508,18 @@
       <button class="btn-cancel" onclick="closeModal()">Cancel</button>
       <button class="btn-primary" id="mSave" onclick="modalSave()">Save</button>
     </div>
+  </div>
+</div>
+
+<!-- ========== SLIDE-OUT RECEIPT SIDE-DRAWER ========== -->
+<div class="drawer-bg" id="drawerBg" onclick="if(event.target===this)closeReceiptDrawer()">
+  <div class="drawer">
+    <div class="drawer-header">
+      <h3 id="drawerTitle">🧾 Sale Receipt Details</h3>
+      <button class="btn-sm" style="background:rgba(255,255,255,.15);color:#fff;" onclick="closeReceiptDrawer()">✕ Close</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-footer" id="drawerFooter"></div>
   </div>
 </div>
 
@@ -439,9 +601,71 @@ function todayISO() {
   return `${y}-${m}-${day}`;
 }
 
+function yesterdayISO() {
+  const d = new Date();
+  d.setDate(d.getDate() - 1);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function daysAgoISO(days) {
+  const d = new Date();
+  d.setDate(d.getDate() - days);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function monthStartISO() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  return `${y}-${m}-01`;
+}
+
 function nowTime() {
   const d = new Date();
   return d.toTimeString().slice(0,5);
+}
+
+// Convert YYYY-MM-DD -> Tanzania DD/MM/YYYY
+function isoToDDMMYYYY(iso) {
+  if (!iso) return '';
+  const s = String(iso).trim().slice(0, 10);
+  const parts = s.split('-');
+  if (parts.length === 3 && parts[0].length === 4) {
+    return `${parts[2]}/${parts[1]}/${parts[0]}`;
+  }
+  return s;
+}
+
+// Parse DD/MM/YYYY (or YYYY-MM-DD) -> YYYY-MM-DD
+function parseDDMMYYYYToISO(str) {
+  if (!str) return '';
+  const clean = String(str).trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) return clean;
+  const m = clean.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{4})$/);
+  if (!m) return null;
+  const day = Number(m[1]);
+  const month = Number(m[2]);
+  const year = Number(m[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31 || year < 2000 || year > 2100) return null;
+  return `${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+}
+
+// Auto-format dd/mm/yyyy typing
+function autoFormatDDMMYYYY(input) {
+  let v = input.value.replace(/[^\d]/g, '').slice(0, 8);
+  if (v.length >= 5) {
+    input.value = v.slice(0,2) + '/' + v.slice(2,4) + '/' + v.slice(4);
+  } else if (v.length >= 3) {
+    input.value = v.slice(0,2) + '/' + v.slice(2);
+  } else {
+    input.value = v;
+  }
 }
 
 function normalizeMovement(m) {
@@ -460,6 +684,7 @@ function normalizeMovement(m) {
     pid: m.pid || (p ? p.id : null),
     sku: m.sku || (p ? p.sku : ''),
     productName: m.productName || (p ? p.name : 'Item'),
+    cat: m.cat || (p ? p.cat : 'general'),
     unit: m.unit || (p ? p.loc : 'pcs'),
     type,
     qty,
@@ -468,6 +693,8 @@ function normalizeMovement(m) {
     unitCost,
     totalAmount,
     by: m.by || m.created_by || 'Store User',
+    customerName: m.customerName || (type === 'sale' ? 'Walk-in Customer' : (p?.supplier || 'Supplier')),
+    paymentMethod: m.paymentMethod || 'Cash',
     note: m.note || (type === 'sale' ? 'Counter sale' : 'Supplier delivery')
   };
 }
@@ -524,8 +751,10 @@ function formatTZS(n) {
 
 function formatDateLabel(dateStr) {
   if (!dateStr) return '—';
-  if (dateStr === todayISO()) return `${dateStr} (Today)`;
-  return dateStr;
+  const ddmmyyyy = isoToDDMMYYYY(dateStr);
+  if (dateStr === todayISO()) return `${ddmmyyyy} (Today)`;
+  if (dateStr === yesterdayISO()) return `${ddmmyyyy} (Yesterday)`;
+  return ddmmyyyy;
 }
 
 function showToast(msg) {
@@ -881,8 +1110,29 @@ let currentView = 'overview';
 let stockSearchQuery = '';
 let movTypeFilter = 'all';     // 'all' | 'sale' | 'restock'
 let movDateFilter = '';        // '' (all dates) or 'YYYY-MM-DD'
+let movDateInputText = '';     // DD/MM/YYYY text input
 let movSearchQuery = '';
-let reportDateFilter = '';     // '' (all dates) or 'YYYY-MM-DD'
+
+/* Reports Control Panel & Upgrade State */
+let reportRangePreset = 'all'; // 'all' | 'today' | '7days' | 'month' | 'custom'
+let reportCustomFrom  = '';    // DD/MM/YYYY
+let reportCustomTo    = '';    // DD/MM/YYYY
+let reportCatFilter   = 'all'; // 'all' or category name
+let reportSearchQuery = '';
+let reportDateFilter  = '';    // '' (all dates) or 'YYYY-MM-DD' (for Detailed Sales Log drill-down / filter)
+let reportDateInputText = '';  // DD/MM/YYYY text in Detailed Sales Log filter bar
+let salesPage         = 1;
+let salesPageSize     = 10;
+
+// Column Toggle visibility state for Reports tables
+let reportCols = {
+  cogs: true,
+  profit: true,
+  units: true,
+  unitPrice: true,
+  soldBy: true,
+  note: true
+};
 
 function buildNav() {
   const nav = document.getElementById('nav');
@@ -925,6 +1175,19 @@ function esc(str) {
   return String(str ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 }
 
+function computeTrendBadge(todayVal, yesterdayVal) {
+  if (yesterdayVal <= 0 && todayVal > 0) {
+    return `<span class="trend up">↑ +100% vs yesterday</span>`;
+  }
+  if (yesterdayVal <= 0 && todayVal <= 0) {
+    return `<span class="trend flat">→ 0% vs yesterday</span>`;
+  }
+  const pct = Math.round(((todayVal - yesterdayVal) / yesterdayVal) * 100);
+  if (pct > 0) return `<span class="trend up">↑ ${pct}% vs yesterday</span>`;
+  if (pct < 0) return `<span class="trend down">↓ ${Math.abs(pct)}% vs yesterday</span>`;
+  return `<span class="trend flat">→ 0% vs yesterday</span>`;
+}
+
 function renderView(view) {
   const store = getCurrentStore();
   if (store && !store.active) {
@@ -962,8 +1225,11 @@ function viewOverview() {
   const list = getStoreProducts();
   const movs = getStoreMovements();
   const today = todayISO();
+  const yest  = yesterdayISO();
   const todaySales = movs.filter(m => m.type === 'sale' && m.date === today);
+  const yestSales  = movs.filter(m => m.type === 'sale' && m.date === yest);
   const todayRevenue = todaySales.reduce((s, m) => s + (m.totalAmount || 0), 0);
+  const yestRevenue  = yestSales.reduce((s, m) => s + (m.totalAmount || 0), 0);
 
   const totalUnits = list.reduce((s,p) => s + avail(p), 0);
   const low  = list.filter(p => p.onHand > 0 && avail(p) <= p.reorder).length;
@@ -972,25 +1238,44 @@ function viewOverview() {
 
   return `
     <div class="cards">
-      <div class="card"><div class="label">Products</div><div class="value">${list.length}</div><div class="sub-val">${totalUnits.toLocaleString()} units available</div></div>
-      <div class="card good"><div class="label">Today's Sales</div><div class="value">${formatTZS(todayRevenue)}</div><div class="sub-val">${todaySales.length} sale(s) today</div></div>
-      <div class="card warn"><div class="label">Low Stock</div><div class="value">${low}</div><div class="sub-val">At or below reorder</div></div>
-      <div class="card warn"><div class="label">Out of Stock</div><div class="value">${out}</div><div class="sub-val">Needs immediate restock</div></div>
+      <div class="card">
+        <div class="label">Products</div>
+        <div class="value">${list.length}</div>
+        <div class="sub-val">${totalUnits.toLocaleString()} units available</div>
+      </div>
+      <div class="card good">
+        <div class="label">Today's Sales (${isoToDDMMYYYY(today)})</div>
+        <div class="value">${formatTZS(todayRevenue)}</div>
+        <div class="sub-val">${computeTrendBadge(todayRevenue, yestRevenue)} <span>${todaySales.length} sale(s)</span></div>
+      </div>
+      <div class="card warn">
+        <div class="label">Low Stock</div>
+        <div class="value">${low}</div>
+        <div class="sub-val">At or below reorder level</div>
+      </div>
+      <div class="card warn">
+        <div class="label">Out of Stock</div>
+        <div class="value">${out}</div>
+        <div class="sub-val">Needs immediate restock</div>
+      </div>
     </div>
     <div class="panel">
       <div class="panel-header">
-        <h2>Needs Attention</h2>
+        <div class="panel-title-wrap">
+          <h2>Needs Attention</h2>
+          <button class="btn-export" onclick="exportNeedsAttentionCSV()" title="Export table to CSV">⬇ CSV</button>
+        </div>
         <button class="btn-neutral btn-sm" onclick="go('movements')">View Stock Movements &rarr;</button>
       </div>
-      <table class="resp-table"><thead><tr><th>Product</th><th>Unit / Category</th><th>On Hand</th><th>Available</th><th>Reorder At</th><th>Status</th></tr></thead>
+      <table class="resp-table"><thead><tr><th>Product</th><th>Unit / Category</th><th class="num">On Hand</th><th class="num">Available</th><th class="num">Reorder At</th><th>Status</th></tr></thead>
       <tbody>${att.length ? att.map(p => {
         const s = statusOf(p);
         return `<tr>
           <td data-label="Product"><span><b>${esc(p.name)}</b> <span class="muted">(${esc(p.sku)})</span></span></td>
           <td data-label="Unit / Category">${esc(p.loc)} · <span class="muted">${esc(p.cat)}</span></td>
-          <td data-label="On Hand">${p.onHand}</td>
-          <td data-label="Available">${avail(p)}</td>
-          <td data-label="Reorder At">${p.reorder}</td>
+          <td data-label="On Hand" class="num">${p.onHand}</td>
+          <td data-label="Available" class="num">${avail(p)}</td>
+          <td data-label="Reorder At" class="num">${p.reorder}</td>
           <td data-label="Status"><span class="tag ${s.cls}">${s.text}</span></td>
         </tr>`;
       }).join('') : '<tr><td colspan="6" class="empty">All items are above reorder level 👍</td></tr>'}</tbody></table>
@@ -1011,13 +1296,17 @@ function viewStock() {
   return `
     <div class="panel">
       <div class="panel-header">
-        <h2>Stock List</h2>
+        <div class="panel-title-wrap">
+          <h2>Stock List</h2>
+          <button class="btn-export" onclick="exportStockCSV()" title="Export Stock to CSV">⬇ CSV</button>
+          <button class="btn-export" onclick="exportCurrentViewPDF()" title="Export Stock to PDF">⬇ PDF</button>
+        </div>
         <div class="panel-tools">
           <input type="text" id="searchInput" placeholder="Search product, SKU, or category..." value="${esc(stockSearchQuery)}">
           ${isAdmin() ? `<button class="btn-primary" onclick="openAddProduct()">+ New Product</button>` : ''}
         </div>
       </div>
-      <table class="resp-table"><thead><tr><th>SKU</th><th>Product</th><th>Category / Unit</th><th>On Hand</th><th>Available</th><th>Price (TZS)</th><th>Action</th></tr></thead>
+      <table class="resp-table"><thead><tr><th>SKU</th><th>Product</th><th>Category / Unit</th><th class="num">On Hand</th><th class="num">Available</th><th class="num">Price (TZS)</th><th>Action</th></tr></thead>
       <tbody>${list.length ? list.map(p => {
         const s = statusOf(p);
         const sellBtn = `<button class="btn-sm btn-out" onclick="openSell(${p.id})">Sell</button>`;
@@ -1028,9 +1317,9 @@ function viewStock() {
           <td data-label="SKU">${esc(p.sku)}</td>
           <td data-label="Product"><b>${esc(p.name)}</b></td>
           <td data-label="Category">${esc(p.cat)} <span class="muted">(${esc(p.loc)})</span></td>
-          <td data-label="On Hand">${p.onHand}</td>
-          <td data-label="Available"><span>${avail(p)} <span class="tag ${s.cls}">${s.text}</span></span></td>
-          <td data-label="Price"><b>${formatTZS(p.price)}</b></td>
+          <td data-label="On Hand" class="num">${p.onHand}</td>
+          <td data-label="Available" class="num"><span>${avail(p)} <span class="tag ${s.cls}">${s.text}</span></span></td>
+          <td data-label="Price" class="num"><b>${formatTZS(p.price)}</b></td>
           <td data-label="Actions" class="actions-cell" style="white-space:nowrap;">${sellBtn}${restockBtn}${editBtn}${delBtn}</td>
         </tr>`;
       }).join('') : '<tr><td colspan="7" class="empty">No products match your search.</td></tr>'}</tbody></table>
@@ -1044,16 +1333,21 @@ function viewAlerts() {
   const low = getStoreProducts().filter(p => avail(p) <= p.reorder);
   return `
     <div class="panel">
-      <div class="panel-header"><h2>Items to Restock</h2></div>
-      <table class="resp-table"><thead><tr><th>Product</th><th>Available</th><th>Reorder At</th><th>Suggested Order</th><th>Supplier</th>${isAdmin()?'<th>Action</th>':''}</tr></thead>
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <h2>Items to Restock</h2>
+          <button class="btn-export" onclick="exportNeedsAttentionCSV()">⬇ CSV</button>
+        </div>
+      </div>
+      <table class="resp-table"><thead><tr><th>Product</th><th class="num">Available</th><th class="num">Reorder At</th><th class="num">Suggested Order</th><th>Supplier</th>${isAdmin()?'<th>Action</th>':''}</tr></thead>
       <tbody>${low.length ? low.map(p => {
         const sug = Math.max(p.reorder * 2 - avail(p), 1);
         const btn = isAdmin() ? `<td data-label="Action" class="actions-cell"><button class="btn-sm btn-in" onclick="openRestock(${p.id})">Receive</button></td>` : '';
         return `<tr>
           <td data-label="Product"><span><b>${esc(p.name)}</b> <span class="muted">(${esc(p.sku)})</span></span></td>
-          <td data-label="Available">${avail(p)} ${esc(p.loc)}</td>
-          <td data-label="Reorder At">${p.reorder} ${esc(p.loc)}</td>
-          <td data-label="Suggested Order"><b>${sug} ${esc(p.loc)}</b></td>
+          <td data-label="Available" class="num">${avail(p)} ${esc(p.loc)}</td>
+          <td data-label="Reorder At" class="num">${p.reorder} ${esc(p.loc)}</td>
+          <td data-label="Suggested Order" class="num"><b>${sug} ${esc(p.loc)}</b></td>
           <td data-label="Supplier">${esc(p.supplier || '—')}</td>
           ${btn}
         </tr>`;
@@ -1068,8 +1362,27 @@ function setMovTypeFilter(type) {
   movTypeFilter = type;
   renderView('movements');
 }
-function setMovDateFilter(val) {
-  movDateFilter = val;
+function applyMovDateFilter() {
+  const inp = document.getElementById('movDateText');
+  const raw = inp ? inp.value.trim() : '';
+  if (!raw) {
+    movDateFilter = '';
+    movDateInputText = '';
+    renderView('movements');
+    return;
+  }
+  const iso = parseDDMMYYYYToISO(raw);
+  if (!iso) {
+    alert('Please enter date in Tanzania DD/MM/YYYY format (e.g. 27/11/2026).');
+    return;
+  }
+  movDateFilter = iso;
+  movDateInputText = isoToDDMMYYYY(iso);
+  renderView('movements');
+}
+function clearMovDateFilter() {
+  movDateFilter = '';
+  movDateInputText = '';
   renderView('movements');
 }
 function setMovSearch(val) {
@@ -1085,7 +1398,7 @@ function viewMovements() {
     if (movTypeFilter !== 'all' && m.type !== movTypeFilter) return false;
     if (movDateFilter && m.date !== movDateFilter) return false;
     if (q) {
-      const hay = `${m.productName} ${m.by} ${m.note} ${m.type} ${m.date}`.toLowerCase();
+      const hay = `${m.productName} ${m.by} ${m.note} ${m.type} ${isoToDDMMYYYY(m.date)} ${m.customerName || ''}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -1106,15 +1419,23 @@ function viewMovements() {
 
     <div class="panel">
       <div class="panel-header">
-        <h2>${isAdmin() ? 'Stock Movement Log' : 'Sales & Stock Movement History'}</h2>
+        <div class="panel-title-wrap">
+          <h2>${isAdmin() ? 'Stock Movement Log' : 'Sales & Stock Movement History'}</h2>
+          <button class="btn-export" onclick="exportMovementsCSV()" title="Export Movements to CSV">⬇ CSV</button>
+          <button class="btn-export" onclick="exportCurrentViewPDF()" title="Export Movements to PDF">⬇ PDF</button>
+        </div>
         <div class="panel-tools">
           <div class="pill-tabs">
             <button class="pill-tab ${movTypeFilter === 'all' ? 'active' : ''}" onclick="setMovTypeFilter('all')">All (${allMovs.length})</button>
             <button class="pill-tab ${movTypeFilter === 'sale' ? 'active' : ''}" onclick="setMovTypeFilter('sale')">Sales</button>
             <button class="pill-tab ${movTypeFilter === 'restock' ? 'active' : ''}" onclick="setMovTypeFilter('restock')">Restocks</button>
           </div>
-          <input type="date" value="${esc(movDateFilter)}" onchange="setMovDateFilter(this.value)" title="Filter by Date">
-          ${movDateFilter ? `<button class="btn-sm btn-neutral" onclick="setMovDateFilter('')">All Dates</button>` : ''}
+          <div class="date-filter-bar">
+            <label for="movDateText">Filter by Date:</label>
+            <input type="text" id="movDateText" class="ddmmyyyy-input" placeholder="dd/mm/yyyy" maxlength="10" value="${esc(movDateInputText || (movDateFilter ? isoToDDMMYYYY(movDateFilter) : ''))}" oninput="autoFormatDDMMYYYY(this)" onkeydown="if(event.key==='Enter')applyMovDateFilter()">
+            <button class="btn-sm btn-primary" onclick="applyMovDateFilter()">Apply</button>
+            ${movDateFilter ? `<button class="btn-sm btn-neutral" onclick="clearMovDateFilter()">Clear</button>` : ''}
+          </div>
           <input type="text" placeholder="Search item, staff, note..." value="${esc(movSearchQuery)}" oninput="setMovSearch(this.value)">
           <button class="btn-primary" onclick="openQuickMovementModal('sale')">+ Record Sale</button>
           ${isAdmin() ? `<button class="btn-in" onclick="openQuickMovementModal('restock')">+ Restock</button>` : ''}
@@ -1127,8 +1448,8 @@ function viewMovements() {
             <th>Date & Time</th>
             <th>Product</th>
             <th>Type</th>
-            <th>Change</th>
-            <th>Sale / Value (TZS)</th>
+            <th class="num">Change</th>
+            <th class="num">Sale / Value (TZS)</th>
             <th>By</th>
             <th>Note</th>
           </tr>
@@ -1138,12 +1459,12 @@ function viewMovements() {
             const isSale = m.type === 'sale';
             const cls = isSale ? 'tag out' : 'tag ok';
             const sign = m.change > 0 ? '+' : '';
-            return `<tr>
-              <td data-label="Date & Time"><span><b>${esc(m.date)}</b> <span class="muted">${esc(m.time)}</span></span></td>
+            return `<tr class="clickable-row" onclick="openReceiptDrawer('${esc(m.id)}')" title="Click to view full receipt details">
+              <td data-label="Date & Time"><span><b>${esc(isoToDDMMYYYY(m.date))}</b> <span class="muted">${esc(m.time)}</span></span></td>
               <td data-label="Product"><b>${esc(m.productName)}</b></td>
               <td data-label="Type"><span class="${cls}">${isSale ? 'Sale' : 'Restock'}</span></td>
-              <td data-label="Change"><b>${sign}${m.change} ${esc(m.unit || '')}</b></td>
-              <td data-label="Amount (TZS)"><b>${formatTZS(m.totalAmount)}</b> <span class="muted">(@ ${formatTZS(isSale ? m.unitPrice : m.unitCost)})</span></td>
+              <td data-label="Change" class="num"><b>${sign}${m.change} ${esc(m.unit || '')}</b></td>
+              <td data-label="Amount (TZS)" class="num"><b>${formatTZS(m.totalAmount)}</b> <span class="muted">(@ ${formatTZS(isSale ? m.unitPrice : m.unitCost)})</span></td>
               <td data-label="By">${esc(m.by)}</td>
               <td data-label="Note">${esc(m.note || '—')}</td>
             </tr>`;
@@ -1155,8 +1476,8 @@ function viewMovements() {
             <td data-label="Total">Total (${filtered.length} records)</td>
             <td data-label="Items">—</td>
             <td data-label="Breakdown">${totalSalesMovs.length} sales / ${totalRestockMovs.length} restocks</td>
-            <td data-label="Net Units">Sold: -${unitsSold} / In: +${unitsRestocked}</td>
-            <td data-label="Total Sales (TZS)">${formatTZS(salesRevenue)}</td>
+            <td data-label="Net Units" class="num">Sold: -${unitsSold} / In: +${unitsRestocked}</td>
+            <td data-label="Total Sales (TZS)" class="num">${formatTZS(salesRevenue)}</td>
             <td data-label="By">—</td>
             <td data-label="Note">—</td>
           </tr>
@@ -1166,27 +1487,204 @@ function viewMovements() {
 }
 
 /* ============================================================
-   VIEW: REPORTS (Sales Per Day, Grand Totals, Category Value & Slow Movers)
+   VIEW: REPORTS (Control Panel, Trend KPIs, Right-Aligned TZS,
+   Exporting, Pagination, Clickable Receipt Drawer, Drill-Down)
    ============================================================ */
-function setReportDateFilter(dateStr) {
-  reportDateFilter = dateStr;
+function setReportRangePreset(val) {
+  reportRangePreset = val;
+  if (val !== 'custom') {
+    reportDateFilter = '';
+    reportDateInputText = '';
+  }
+  salesPage = 1;
   renderView('reports');
 }
 
-function viewReports() {
-  const list = getStoreProducts();
-  const movs = getStoreMovements();
-  const salesMovs = movs.filter(m => m.type === 'sale');
-  const today = todayISO();
+function applyCustomRange() {
+  const f = document.getElementById('repFromDate')?.value.trim() || '';
+  const t = document.getElementById('repToDate')?.value.trim() || '';
+  if (f && !parseDDMMYYYYToISO(f)) {
+    alert('Invalid From date. Please use DD/MM/YYYY format (e.g. 01/11/2026).');
+    return;
+  }
+  if (t && !parseDDMMYYYYToISO(t)) {
+    alert('Invalid To date. Please use DD/MM/YYYY format (e.g. 27/11/2026).');
+    return;
+  }
+  reportCustomFrom = f;
+  reportCustomTo = t;
+  salesPage = 1;
+  renderView('reports');
+}
 
-  // 1. Group Sales by Day (YYYY-MM-DD)
+function setReportCatFilter(val) {
+  reportCatFilter = val;
+  salesPage = 1;
+  renderView('reports');
+}
+
+function setReportSearch(val) {
+  reportSearchQuery = val;
+  salesPage = 1;
+  renderView('reports');
+}
+
+function setSalesPage(p) {
+  salesPage = Math.max(1, p);
+  renderView('reports');
+}
+
+function setSalesPageSize(sz) {
+  salesPageSize = Number(sz) || 10;
+  salesPage = 1;
+  renderView('reports');
+}
+
+// Drill-Down from "History of Sales Per Day" -> "Detailed Sales Log"
+function drillDownDaySales(isoDate) {
+  if (reportDateFilter === isoDate) {
+    reportDateFilter = '';
+    reportDateInputText = '';
+  } else {
+    reportDateFilter = isoDate;
+    reportDateInputText = isoToDDMMYYYY(isoDate);
+  }
+  salesPage = 1;
+  renderView('reports');
+  setTimeout(() => {
+    const el = document.getElementById('detailedSalesPanel');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 60);
+}
+
+// Detailed Sales Log Date Picker Filter Bar: Filter by Date: [ dd/mm/yyyy ] [Apply]
+function applyDetailedSalesDateFilter() {
+  const inp = document.getElementById('detailedDateInput');
+  const raw = inp ? inp.value.trim() : '';
+  if (!raw) {
+    reportDateFilter = '';
+    reportDateInputText = '';
+    salesPage = 1;
+    renderView('reports');
+    return;
+  }
+  const iso = parseDDMMYYYYToISO(raw);
+  if (!iso) {
+    alert('Please enter a valid date in Tanzania DD/MM/YYYY format (e.g. 27/11/2026).');
+    return;
+  }
+  reportDateFilter = iso;
+  reportDateInputText = isoToDDMMYYYY(iso);
+  salesPage = 1;
+  renderView('reports');
+}
+
+function clearDetailedSalesDateFilter() {
+  reportDateFilter = '';
+  reportDateInputText = '';
+  salesPage = 1;
+  renderView('reports');
+}
+
+// Column Toggle Modal
+function openColumnToggleModal() {
+  openModal(
+    'Customize Report Columns',
+    'Show or hide financial and operational columns across your report tables.',
+    `<div class="col-toggle-list">
+      <label class="col-toggle-item"><input type="checkbox" id="col_cogs" ${reportCols.cogs ? 'checked' : ''}> <span>Cost of Goods (COGS in TZS)</span></label>
+      <label class="col-toggle-item"><input type="checkbox" id="col_profit" ${reportCols.profit ? 'checked' : ''}> <span>Daily Profit & Margin (TZS)</span></label>
+      <label class="col-toggle-item"><input type="checkbox" id="col_units" ${reportCols.units ? 'checked' : ''}> <span>Units Sold / Quantity</span></label>
+      <label class="col-toggle-item"><input type="checkbox" id="col_unitPrice" ${reportCols.unitPrice ? 'checked' : ''}> <span>Unit Price (TZS)</span></label>
+      <label class="col-toggle-item"><input type="checkbox" id="col_soldBy" ${reportCols.soldBy ? 'checked' : ''}> <span>Sold By (Staff / Cashier)</span></label>
+      <label class="col-toggle-item"><input type="checkbox" id="col_note" ${reportCols.note ? 'checked' : ''}> <span>Notes / Payment Method</span></label>
+    </div>`,
+    () => {
+      reportCols.cogs      = document.getElementById('col_cogs').checked;
+      reportCols.profit    = document.getElementById('col_profit').checked;
+      reportCols.units     = document.getElementById('col_units').checked;
+      reportCols.unitPrice = document.getElementById('col_unitPrice').checked;
+      reportCols.soldBy    = document.getElementById('col_soldBy').checked;
+      reportCols.note      = document.getElementById('col_note').checked;
+      closeModal();
+      renderView('reports');
+      showToast('Report columns updated.');
+    }
+  );
+}
+
+function getFilteredReportContext() {
+  const allProducts = getStoreProducts();
+  const allMovs = getStoreMovements().filter(m => m.type === 'sale');
+  const today = todayISO();
+  const yest  = yesterdayISO();
+  const q = reportSearchQuery.toLowerCase().trim();
+
+  // Available categories for dropdown
+  const categories = Array.from(new Set(allProducts.map(p => p.cat || 'General'))).sort();
+
+  // Filter products by category & search
+  const filteredProducts = allProducts.filter(p => {
+    if (reportCatFilter !== 'all' && (p.cat || 'General') !== reportCatFilter) return false;
+    if (q) {
+      const hay = `${p.name} ${p.sku} ${p.cat} ${p.loc}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  // Determine Date Range bounds from Control Panel preset
+  let fromISO = '';
+  let toISO   = '';
+  if (reportRangePreset === 'today') {
+    fromISO = today;
+    toISO   = today;
+  } else if (reportRangePreset === '7days') {
+    fromISO = daysAgoISO(6);
+    toISO   = today;
+  } else if (reportRangePreset === 'month') {
+    fromISO = monthStartISO();
+    toISO   = today;
+  } else if (reportRangePreset === 'custom') {
+    fromISO = parseDDMMYYYYToISO(reportCustomFrom) || '';
+    toISO   = parseDDMMYYYYToISO(reportCustomTo) || '';
+  }
+
+  // Filter sales movements by Control Panel (Date Range, Category, Search)
+  const rangeSales = allMovs.filter(m => {
+    const p = allProducts.find(x => x.id === m.pid || x.sku === m.sku);
+    const mCat = m.cat || (p ? p.cat : 'General');
+    if (reportCatFilter !== 'all' && mCat !== reportCatFilter) return false;
+    if (fromISO && m.date < fromISO) return false;
+    if (toISO && m.date > toISO) return false;
+    if (q) {
+      const hay = `${m.productName} ${m.sku} ${m.by} ${m.note} ${m.customerName || ''} ${m.paymentMethod || ''} ${isoToDDMMYYYY(m.date)}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  return { allProducts, allMovs, categories, filteredProducts, rangeSales, today, yest };
+}
+
+function viewReports() {
+  const { allProducts, allMovs, categories, filteredProducts, rangeSales, today, yest } = getFilteredReportContext();
+
+  // Compute Today vs Yesterday across all store sales for accurate KPI trend indicator
+  const todayAllSales = allMovs.filter(m => m.date === today);
+  const yestAllSales  = allMovs.filter(m => m.date === yest);
+  const todayRev = todayAllSales.reduce((s, m) => s + (m.totalAmount || 0), 0);
+  const yestRev  = yestAllSales.reduce((s, m) => s + (m.totalAmount || 0), 0);
+  const todayUnits = todayAllSales.reduce((s, m) => s + Math.abs(m.qty || m.change), 0);
+
+  // 1. Group rangeSales by Day (YYYY-MM-DD)
   const dailyMap = {};
   let grandSalesCount = 0;
   let grandUnitsSold  = 0;
   let grandSalesTotal = 0;
   let grandCostTotal  = 0;
 
-  salesMovs.forEach(m => {
+  rangeSales.forEach(m => {
     const d = m.date || today;
     if (!dailyMap[d]) {
       dailyMap[d] = { date: d, count: 0, units: 0, revenue: 0, cost: 0 };
@@ -1207,19 +1705,27 @@ function viewReports() {
   });
 
   const dailyList = Object.values(dailyMap).sort((a, b) => b.date.localeCompare(a.date));
-  const todayStats = dailyMap[today] || { count: 0, units: 0, revenue: 0, cost: 0 };
   const grandProfit = grandSalesTotal - grandCostTotal;
+  const profitMarginPct = grandSalesTotal > 0 ? Math.round((grandProfit / grandSalesTotal) * 100) : 0;
 
-  // 2. Filter Detailed Sales History by selected date (if any)
-  const filteredSales = reportDateFilter
-    ? salesMovs.filter(m => m.date === reportDateFilter)
-    : salesMovs;
-  const filteredUnits = filteredSales.reduce((s, m) => s + Math.abs(m.qty || m.change), 0);
-  const filteredRevenue = filteredSales.reduce((s, m) => s + (m.totalAmount || 0), 0);
+  // 2. Filter Detailed Sales Log by specific drilled-down / picked date (if any)
+  const detailedSalesAll = reportDateFilter
+    ? rangeSales.filter(m => m.date === reportDateFilter)
+    : rangeSales;
+  const filteredUnits   = detailedSalesAll.reduce((s, m) => s + Math.abs(m.qty || m.change), 0);
+  const filteredRevenue = detailedSalesAll.reduce((s, m) => s + (m.totalAmount || 0), 0);
+
+  // Pagination calculation for Detailed Sales Log
+  const totalSalesRows = detailedSalesAll.length;
+  const totalPages     = Math.max(1, Math.ceil(totalSalesRows / salesPageSize));
+  if (salesPage > totalPages) salesPage = totalPages;
+  const startIdx       = (salesPage - 1) * salesPageSize;
+  const endIdx         = Math.min(startIdx + salesPageSize, totalSalesRows);
+  const pagedSales     = detailedSalesAll.slice(startIdx, endIdx);
 
   // 3. Category Inventory Valuation
   const cats = {};
-  list.forEach(p => {
+  filteredProducts.forEach(p => {
     const c = p.cat || 'General';
     if (!cats[c]) cats[c] = { count:0, units:0, cost:0, retail:0 };
     cats[c].count++;
@@ -1231,168 +1737,693 @@ function viewReports() {
   for (const [c, d] of Object.entries(cats)) {
     catRows += `<tr>
       <td data-label="Category"><b>${esc(c)}</b></td>
-      <td data-label="Products">${d.count}</td>
-      <td data-label="Units">${d.units.toLocaleString()}</td>
-      <td data-label="Cost Value">${formatTZS(d.cost)}</td>
-      <td data-label="Retail Value">${formatTZS(d.retail)}</td>
-      <td data-label="Potential Margin"><b>${formatTZS(d.retail - d.cost)}</b></td>
+      <td data-label="Products" class="num">${d.count}</td>
+      <td data-label="Units" class="num">${d.units.toLocaleString()}</td>
+      ${reportCols.cogs ? `<td data-label="Cost Value" class="num">${formatTZS(d.cost)}</td>` : ''}
+      <td data-label="Retail Value" class="num">${formatTZS(d.retail)}</td>
+      ${reportCols.profit ? `<td data-label="Potential Margin" class="num"><b>${formatTZS(d.retail - d.cost)}</b></td>` : ''}
     </tr>`;
     tC += d.count; tU += d.units; tCost += d.cost; tRetail += d.retail;
   }
 
-  const soldIds = new Set(salesMovs.map(m => m.pid));
-  const slow = list.filter(p => !soldIds.has(p.id) && p.onHand > 0);
+  const soldIds = new Set(allMovs.map(m => m.pid));
+  const slow = filteredProducts.filter(p => !soldIds.has(p.id) && p.onHand > 0);
+
+  // Build pagination buttons
+  let pageBtnsHtml = '';
+  for (let p = 1; p <= totalPages; p++) {
+    if (totalPages <= 7 || p === 1 || p === totalPages || Math.abs(p - salesPage) <= 1) {
+      pageBtnsHtml += `<button class="page-btn ${p === salesPage ? 'active' : ''}" onclick="setSalesPage(${p})">${p}</button>`;
+    } else if (p === salesPage - 2 || p === salesPage + 2) {
+      pageBtnsHtml += `<span class="muted" style="padding:0 4px;">...</span>`;
+    }
+  }
 
   return `
-    <!-- TOP KPI SUMMARY -->
+    <!-- 1. TOP KPI SUMMARY CARDS WITH TREND INDICATORS -->
     <div class="cards">
       <div class="card good">
-        <div class="label">Today's Sales (${today})</div>
-        <div class="value">${formatTZS(todayStats.revenue)}</div>
-        <div class="sub-val">${todayStats.count} sale(s) · ${todayStats.units} units</div>
+        <div class="label">Today's Sales (${isoToDDMMYYYY(today)})</div>
+        <div class="value">${formatTZS(todayRev)}</div>
+        <div class="sub-val">
+          ${computeTrendBadge(todayRev, yestRev)}
+          <span>${todayAllSales.length} sale(s) · ${todayUnits} units</span>
+        </div>
       </div>
       <div class="card good">
-        <div class="label">Total Sales (All Days)</div>
+        <div class="label">Period Sales Revenue</div>
         <div class="value">${formatTZS(grandSalesTotal)}</div>
-        <div class="sub-val">${grandSalesCount} sale(s) · ${grandUnitsSold} units</div>
+        <div class="sub-val">
+          <span class="trend up">${grandSalesCount} txns</span>
+          <span>${grandUnitsSold.toLocaleString()} units sold across ${dailyList.length} day(s)</span>
+        </div>
       </div>
       <div class="card blue">
         <div class="label">Total Sales Profit</div>
         <div class="value">${formatTZS(grandProfit)}</div>
-        <div class="sub-val">Revenue minus COGS</div>
+        <div class="sub-val">
+          <span class="trend ${profitMarginPct >= 25 ? 'up' : 'flat'}">${profitMarginPct}% margin</span>
+          <span>COGS: ${formatTZS(grandCostTotal)}</span>
+        </div>
       </div>
       <div class="card">
         <div class="label">Remaining Stock Value</div>
         <div class="value">${formatTZS(tRetail)}</div>
-        <div class="sub-val">Cost: ${formatTZS(tCost)}</div>
+        <div class="sub-val">
+          <span class="trend flat">${tU.toLocaleString()} units</span>
+          <span>Cost: ${formatTZS(tCost)}</span>
+        </div>
       </div>
     </div>
 
-    <!-- SALES PER DAY TABLE -->
+    <!-- 2. STRUCTURAL CUSTOMIZATION: CONTROL PANEL FILTER BAR -->
+    <div class="control-bar">
+      <div class="control-group">
+        <label for="repRangePreset">📅 Date Range:</label>
+        <select id="repRangePreset" onchange="setReportRangePreset(this.value)">
+          <option value="all" ${reportRangePreset === 'all' ? 'selected' : ''}>All Time</option>
+          <option value="today" ${reportRangePreset === 'today' ? 'selected' : ''}>Today (${isoToDDMMYYYY(today)})</option>
+          <option value="7days" ${reportRangePreset === '7days' ? 'selected' : ''}>Last 7 Days</option>
+          <option value="month" ${reportRangePreset === 'month' ? 'selected' : ''}>This Month</option>
+          <option value="custom" ${reportRangePreset === 'custom' ? 'selected' : ''}>Custom Range (dd/mm/yyyy)</option>
+        </select>
+        ${reportRangePreset === 'custom' ? `
+          <input type="text" id="repFromDate" class="ddmmyyyy-input" style="width:112px;" placeholder="From dd/mm/yyyy" maxlength="10" value="${esc(reportCustomFrom)}" oninput="autoFormatDDMMYYYY(this)">
+          <input type="text" id="repToDate" class="ddmmyyyy-input" style="width:112px;" placeholder="To dd/mm/yyyy" maxlength="10" value="${esc(reportCustomTo)}" oninput="autoFormatDDMMYYYY(this)">
+          <button class="btn-sm btn-primary" onclick="applyCustomRange()">Apply Range</button>
+        ` : ''}
+      </div>
+
+      <div class="control-group">
+        <label for="repCatSelect">🏷️ Category:</label>
+        <select id="repCatSelect" onchange="setReportCatFilter(this.value)">
+          <option value="all" ${reportCatFilter === 'all' ? 'selected' : ''}>All Categories (${allProducts.length})</option>
+          ${categories.map(c => `<option value="${esc(c)}" ${reportCatFilter === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}
+        </select>
+      </div>
+
+      <div class="control-group" style="flex:1;min-width:210px;">
+        <label for="repSearchInp">🔍 Filter Tables:</label>
+        <input type="text" id="repSearchInp" style="flex:1;min-width:150px;" placeholder="Search product, staff, customer, date..." value="${esc(reportSearchQuery)}" oninput="setReportSearch(this.value)">
+      </div>
+
+      <div class="control-group">
+        <button class="btn-neutral btn-sm" onclick="openColumnToggleModal()" title="Hide or show table columns">⚙️ Columns</button>
+        ${(reportRangePreset !== 'all' || reportCatFilter !== 'all' || reportSearchQuery || reportDateFilter) ? `
+          <button class="btn-sm btn-out" onclick="reportRangePreset='all';reportCatFilter='all';reportSearchQuery='';reportDateFilter='';reportDateInputText='';salesPage=1;renderView('reports');">Reset All</button>
+        ` : ''}
+      </div>
+    </div>
+
+    <!-- 3. HISTORY OF SALES PER DAY TABLE -->
     <div class="panel">
       <div class="panel-header">
-        <h2>📅 History of Sales Per Day</h2>
+        <div class="panel-title-wrap">
+          <h2>📅 History of Sales Per Day</h2>
+          <button class="btn-export" onclick="exportDailySalesCSV()" title="Export Daily Sales to CSV">⬇ CSV</button>
+          <button class="btn-export" onclick="exportDailySalesPDF()" title="Export Daily Sales to PDF">⬇ PDF</button>
+        </div>
         <div class="panel-tools">
-          ${reportDateFilter ? `<button class="btn-sm btn-neutral" onclick="setReportDateFilter('')">Show All Days</button>` : ''}
+          ${reportDateFilter ? `<button class="btn-sm btn-neutral" onclick="clearDetailedSalesDateFilter()">Show All Days Below</button>` : `<span class="muted">Click "View Day Sales" to drill down below</span>`}
         </div>
       </div>
       <table class="resp-table">
         <thead>
           <tr>
-            <th>Date</th>
-            <th>Transactions</th>
-            <th>Units Sold</th>
-            <th>Daily Sales Total (TZS)</th>
-            <th>Cost of Goods (TZS)</th>
-            <th>Daily Profit (TZS)</th>
+            <th>Date (DD/MM/YYYY)</th>
+            <th class="num">Transactions</th>
+            ${reportCols.units ? `<th class="num">Units Sold</th>` : ''}
+            <th class="num">Daily Sales Total (TZS)</th>
+            ${reportCols.cogs ? `<th class="num">Cost of Goods (TZS)</th>` : ''}
+            ${reportCols.profit ? `<th class="num">Daily Profit (TZS)</th>` : ''}
             <th>Action</th>
           </tr>
         </thead>
         <tbody>
           ${dailyList.length ? dailyList.map(d => `
-            <tr>
+            <tr class="${reportDateFilter === d.date ? 'clickable-row' : ''}" style="${reportDateFilter === d.date ? 'background:#f0fdf4;' : ''}">
               <td data-label="Date"><b>${esc(formatDateLabel(d.date))}</b></td>
-              <td data-label="Transactions">${d.count}</td>
-              <td data-label="Units Sold">${d.units.toLocaleString()}</td>
-              <td data-label="Daily Sales Total"><b>${formatTZS(d.revenue)}</b></td>
-              <td data-label="Cost of Goods">${formatTZS(d.cost)}</td>
-              <td data-label="Daily Profit"><span class="tag ok">${formatTZS(d.revenue - d.cost)}</span></td>
+              <td data-label="Transactions" class="num">${d.count}</td>
+              ${reportCols.units ? `<td data-label="Units Sold" class="num">${d.units.toLocaleString()}</td>` : ''}
+              <td data-label="Daily Sales Total" class="num"><b>${formatTZS(d.revenue)}</b></td>
+              ${reportCols.cogs ? `<td data-label="Cost of Goods" class="num">${formatTZS(d.cost)}</td>` : ''}
+              ${reportCols.profit ? `<td data-label="Daily Profit" class="num"><span class="tag ok">${formatTZS(d.revenue - d.cost)}</span></td>` : ''}
               <td data-label="Action" class="actions-cell">
-                <button class="btn-sm btn-neutral" onclick="setReportDateFilter('${d.date}')">
-                  ${reportDateFilter === d.date ? '✓ Filtering Below' : 'View Day Sales'}
+                <button class="btn-sm ${reportDateFilter === d.date ? 'btn-primary' : 'btn-neutral'}" onclick="drillDownDaySales('${d.date}')">
+                  ${reportDateFilter === d.date ? '✓ Filtering Below' : 'View Day Sales ↓'}
                 </button>
               </td>
             </tr>
-          `).join('') : `<tr><td colspan="7" class="empty">No sales recorded yet. Make a sale in Stock to see daily sales history.</td></tr>`}
+          `).join('') : `<tr><td colspan="7" class="empty">No sales recorded for the selected filters. Make a sale in Stock to see daily sales history.</td></tr>`}
         </tbody>
         <tfoot>
-          <tr style="font-weight:700;border-top:2px solid #e5e7eb;">
+          <tr style="font-weight:700;border-top:2px solid #e5e7eb;background:#f8fafc;">
             <td data-label="Summary">GRAND TOTAL (${dailyList.length} day${dailyList.length === 1 ? '' : 's'})</td>
-            <td data-label="Transactions">${grandSalesCount}</td>
-            <td data-label="Units Sold">${grandUnitsSold.toLocaleString()}</td>
-            <td data-label="Grand Total Sales">${formatTZS(grandSalesTotal)}</td>
-            <td data-label="Total Cost">${formatTZS(grandCostTotal)}</td>
-            <td data-label="Total Profit">${formatTZS(grandProfit)}</td>
+            <td data-label="Transactions" class="num">${grandSalesCount}</td>
+            ${reportCols.units ? `<td data-label="Units Sold" class="num">${grandUnitsSold.toLocaleString()}</td>` : ''}
+            <td data-label="Grand Total Sales" class="num">${formatTZS(grandSalesTotal)}</td>
+            ${reportCols.cogs ? `<td data-label="Total Cost" class="num">${formatTZS(grandCostTotal)}</td>` : ''}
+            ${reportCols.profit ? `<td data-label="Total Profit" class="num">${formatTZS(grandProfit)}</td>` : ''}
             <td data-label="Action">—</td>
           </tr>
         </tfoot>
       </table>
     </div>
 
-    <!-- INDIVIDUAL SALES TRANSACTIONS LOG -->
-    <div class="panel">
+    <!-- 4. DETAILED SALES LOG (Labeled Date Filter Bar, Clickable Rows -> Receipt Side-Drawer, Pagination) -->
+    <div class="panel" id="detailedSalesPanel">
       <div class="panel-header">
-        <h2>🧾 Detailed Sales Log ${reportDateFilter ? `— ${formatDateLabel(reportDateFilter)}` : '(All Days)'}</h2>
+        <div class="panel-title-wrap">
+          <h2>🧾 Detailed Sales Log ${reportDateFilter ? `— ${formatDateLabel(reportDateFilter)}` : '(All Selected Days)'}</h2>
+          <button class="btn-export" onclick="exportDetailedSalesCSV()" title="Export Detailed Sales Log to CSV">⬇ CSV</button>
+          <button class="btn-export" onclick="exportDetailedSalesPDF()" title="Export Detailed Sales Log to PDF">⬇ PDF</button>
+        </div>
         <div class="panel-tools">
-          <input type="date" value="${esc(reportDateFilter)}" onchange="setReportDateFilter(this.value)">
-          ${reportDateFilter ? `<button class="btn-sm btn-neutral" onclick="setReportDateFilter('')">Clear Date Filter</button>` : ''}
+          <div class="date-filter-bar">
+            <label for="detailedDateInput">Filter by Date:</label>
+            <input type="text" id="detailedDateInput" class="ddmmyyyy-input" placeholder="dd/mm/yyyy" maxlength="10" value="${esc(reportDateInputText || (reportDateFilter ? isoToDDMMYYYY(reportDateFilter) : ''))}" oninput="autoFormatDDMMYYYY(this)" onkeydown="if(event.key==='Enter')applyDetailedSalesDateFilter()">
+            <button class="btn-sm btn-primary" onclick="applyDetailedSalesDateFilter()">Apply</button>
+            ${reportDateFilter ? `<button class="btn-sm btn-neutral" onclick="clearDetailedSalesDateFilter()">Clear</button>` : ''}
+          </div>
         </div>
       </div>
+
+      <div class="muted" style="margin-bottom:8px;">💡 Tip: Click any sale row below to open the slide-out receipt drawer with customer & payment details.</div>
+
       <table class="resp-table">
         <thead>
           <tr>
             <th>Date & Time</th>
             <th>Product</th>
-            <th>Qty Sold</th>
-            <th>Unit Price</th>
-            <th>Sale Total (TZS)</th>
-            <th>Sold By</th>
-            <th>Note</th>
+            ${reportCols.units ? `<th class="num">Qty Sold</th>` : ''}
+            ${reportCols.unitPrice ? `<th class="num">Unit Price (TZS)</th>` : ''}
+            <th class="num">Sale Total (TZS)</th>
+            ${reportCols.soldBy ? `<th>Sold By</th>` : ''}
+            ${reportCols.note ? `<th>Customer / Payment / Note</th>` : ''}
           </tr>
         </thead>
         <tbody>
-          ${filteredSales.length ? filteredSales.map(m => `
-            <tr>
-              <td data-label="Date & Time"><span><b>${esc(m.date)}</b> <span class="muted">${esc(m.time)}</span></span></td>
-              <td data-label="Product"><b>${esc(m.productName)}</b></td>
-              <td data-label="Qty Sold">${Math.abs(m.qty || m.change)} ${esc(m.unit || '')}</td>
-              <td data-label="Unit Price">${formatTZS(m.unitPrice)}</td>
-              <td data-label="Sale Total"><b>${formatTZS(m.totalAmount)}</b></td>
-              <td data-label="Sold By">${esc(m.by)}</td>
-              <td data-label="Note">${esc(m.note || '—')}</td>
+          ${pagedSales.length ? pagedSales.map(m => `
+            <tr class="clickable-row" onclick="openReceiptDrawer('${esc(m.id)}')" title="Click to view full receipt">
+              <td data-label="Date & Time"><span><b>${esc(isoToDDMMYYYY(m.date))}</b> <span class="muted">${esc(m.time)}</span></span></td>
+              <td data-label="Product"><b>${esc(m.productName)}</b> <span class="muted">(${esc(m.sku)})</span></td>
+              ${reportCols.units ? `<td data-label="Qty Sold" class="num">${Math.abs(m.qty || m.change)} ${esc(m.unit || '')}</td>` : ''}
+              ${reportCols.unitPrice ? `<td data-label="Unit Price" class="num">${formatTZS(m.unitPrice)}</td>` : ''}
+              <td data-label="Sale Total" class="num"><b>${formatTZS(m.totalAmount)}</b></td>
+              ${reportCols.soldBy ? `<td data-label="Sold By">${esc(m.by)}</td>` : ''}
+              ${reportCols.note ? `<td data-label="Details"><span><b>${esc(m.customerName || 'Walk-in')}</b> · <span class="tag ok">${esc(m.paymentMethod || 'Cash')}</span> <span class="muted">${esc(m.note || '')}</span></span></td>` : ''}
             </tr>
-          `).join('') : `<tr><td colspan="7" class="empty">No sales logged for this period.</td></tr>`}
+          `).join('') : `<tr><td colspan="7" class="empty">No sales logged for this date/filter.</td></tr>`}
         </tbody>
         <tfoot>
-          <tr style="font-weight:700;border-top:2px solid #e5e7eb;">
-            <td data-label="Total">TOTAL (${filteredSales.length} sale${filteredSales.length === 1 ? '' : 's'})</td>
+          <tr style="font-weight:700;border-top:2px solid #e5e7eb;background:#f8fafc;">
+            <td data-label="Total">TOTAL (${detailedSalesAll.length} sale${detailedSalesAll.length === 1 ? '' : 's'})</td>
             <td data-label="Product">—</td>
-            <td data-label="Total Units Sold">${filteredUnits.toLocaleString()}</td>
-            <td data-label="Unit Price">—</td>
-            <td data-label="Total Sales (TZS)">${formatTZS(filteredRevenue)}</td>
-            <td data-label="Sold By">—</td>
-            <td data-label="Note">—</td>
+            ${reportCols.units ? `<td data-label="Total Units Sold" class="num">${filteredUnits.toLocaleString()}</td>` : ''}
+            ${reportCols.unitPrice ? `<td data-label="Unit Price" class="num">—</td>` : ''}
+            <td data-label="Total Sales (TZS)" class="num">${formatTZS(filteredRevenue)}</td>
+            ${reportCols.soldBy ? `<td data-label="Sold By">—</td>` : ''}
+            ${reportCols.note ? `<td data-label="Note">—</td>` : ''}
+          </tr>
+        </tfoot>
+      </table>
+
+      <!-- PAGINATION FOOTER -->
+      <div class="pagination">
+        <div>
+          Showing <b>${totalSalesRows ? startIdx + 1 : 0}–${endIdx}</b> of <b>${totalSalesRows.toLocaleString()}</b> sale(s)
+          &nbsp;·&nbsp;
+          <label style="font-size:12px;">Rows per page:
+            <select style="padding:3px 6px;font-size:12px;" onchange="setSalesPageSize(this.value)">
+              <option value="10" ${salesPageSize === 10 ? 'selected' : ''}>10</option>
+              <option value="25" ${salesPageSize === 25 ? 'selected' : ''}>25</option>
+              <option value="50" ${salesPageSize === 50 ? 'selected' : ''}>50</option>
+            </select>
+          </label>
+        </div>
+        <div class="page-controls">
+          <button class="page-btn" ${salesPage <= 1 ? 'disabled' : ''} onclick="setSalesPage(${salesPage - 1})">&lt; Prev</button>
+          ${pageBtnsHtml}
+          <button class="page-btn" ${salesPage >= totalPages ? 'disabled' : ''} onclick="setSalesPage(${salesPage + 1})">Next &gt;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. INVENTORY VALUE BY CATEGORY -->
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <h2>📦 Inventory Value by Category</h2>
+          <button class="btn-export" onclick="exportCategoryValueCSV()" title="Export Category Valuation to CSV">⬇ CSV</button>
+          <button class="btn-export" onclick="exportCategoryValuePDF()" title="Export Category Valuation to PDF">⬇ PDF</button>
+        </div>
+      </div>
+      <table class="resp-table">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th class="num">Products</th>
+            <th class="num">Units</th>
+            ${reportCols.cogs ? `<th class="num">Cost Value (TZS)</th>` : ''}
+            <th class="num">Retail Value (TZS)</th>
+            ${reportCols.profit ? `<th class="num">Potential Margin (TZS)</th>` : ''}
+          </tr>
+        </thead>
+        <tbody>${catRows || '<tr><td colspan="6" class="empty">No inventory data.</td></tr>'}</tbody>
+        <tfoot>
+          <tr style="font-weight:700;border-top:2px solid #e5e7eb;background:#f8fafc;">
+            <td data-label="Summary">Total</td>
+            <td data-label="Products" class="num">${tC}</td>
+            <td data-label="Units" class="num">${tU.toLocaleString()}</td>
+            ${reportCols.cogs ? `<td data-label="Cost Value" class="num">${formatTZS(tCost)}</td>` : ''}
+            <td data-label="Retail Value" class="num">${formatTZS(tRetail)}</td>
+            ${reportCols.profit ? `<td data-label="Potential Margin" class="num">${formatTZS(tRetail - tCost)}</td>` : ''}
           </tr>
         </tfoot>
       </table>
     </div>
 
-    <!-- INVENTORY VALUE BY CATEGORY -->
+    <!-- 6. SLOW-MOVING ITEMS -->
     <div class="panel">
-      <div class="panel-header"><h2>📦 Inventory Value by Category</h2></div>
-      <table class="resp-table"><thead><tr><th>Category</th><th>Products</th><th>Units</th><th>Cost Value</th><th>Retail Value</th><th>Potential Margin</th></tr></thead>
-      <tbody>${catRows || '<tr><td colspan="6" class="empty">No inventory data.</td></tr>'}</tbody>
-      <tfoot><tr style="font-weight:700;border-top:2px solid #e5e7eb;">
-        <td data-label="Summary">Total</td>
-        <td data-label="Products">${tC}</td>
-        <td data-label="Units">${tU.toLocaleString()}</td>
-        <td data-label="Cost Value">${formatTZS(tCost)}</td>
-        <td data-label="Retail Value">${formatTZS(tRetail)}</td>
-        <td data-label="Potential Margin">${formatTZS(tRetail - tCost)}</td>
-      </tr></tfoot></table>
-    </div>
-
-    <!-- SLOW-MOVING ITEMS -->
-    <div class="panel">
-      <div class="panel-header"><h2>🐢 Slow-Moving Items (no sales logged)</h2></div>
-      <table class="resp-table"><thead><tr><th>Product</th><th>SKU</th><th>On Hand</th><th>Tied-up Cost</th></tr></thead>
-      <tbody>${slow.length ? slow.map(p => `<tr>
-        <td data-label="Product"><b>${esc(p.name)}</b></td>
-        <td data-label="SKU">${esc(p.sku)}</td>
-        <td data-label="On Hand">${p.onHand} ${esc(p.loc)}</td>
-        <td data-label="Tied-up Cost">${formatTZS(p.onHand * p.cost)}</td>
-      </tr>`).join('') : '<tr><td colspan="4" class="empty">All stocked items had recent sales.</td></tr>'}</tbody></table>
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <h2>🐢 Slow-Moving Items (no sales logged)</h2>
+          <button class="btn-export" onclick="exportSlowMoversCSV()" title="Export Slow-Moving Items to CSV">⬇ CSV</button>
+          <button class="btn-export" onclick="exportSlowMoversPDF()" title="Export Slow-Moving Items to PDF">⬇ PDF</button>
+        </div>
+      </div>
+      <table class="resp-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>SKU</th>
+            <th class="num">On Hand</th>
+            <th class="num">Tied-up Cost (TZS)</th>
+          </tr>
+        </thead>
+        <tbody>${slow.length ? slow.map(p => `<tr>
+          <td data-label="Product"><b>${esc(p.name)}</b></td>
+          <td data-label="SKU">${esc(p.sku)}</td>
+          <td data-label="On Hand" class="num">${p.onHand} ${esc(p.loc)}</td>
+          <td data-label="Tied-up Cost" class="num">${formatTZS(p.onHand * p.cost)}</td>
+        </tr>`).join('') : '<tr><td colspan="4" class="empty">All stocked items had recent sales.</td></tr>'}</tbody>
+      </table>
     </div>`;
+}
+
+/* ============================================================
+   SLIDE-OUT RECEIPT SIDE-DRAWER (Clickable Rows in Detailed Sales Log)
+   ============================================================ */
+let activeReceiptMovId = null;
+
+function openReceiptDrawer(movId) {
+  const movs = getStoreMovements();
+  const m = movs.find(x => x.id === movId);
+  if (!m) return;
+  activeReceiptMovId = m.id;
+  const store = getCurrentStore();
+  const isSale = m.type === 'sale';
+  const qty = Math.abs(m.qty || m.change);
+  const unitVal = isSale ? m.unitPrice : m.unitCost;
+  const totalVal = m.totalAmount || (qty * unitVal);
+  const profitVal = isSale ? (totalVal - (qty * (m.unitCost || 0))) : 0;
+
+  document.getElementById('drawerTitle').textContent = isSale ? '🧾 Official Sale Receipt' : '📦 Restock Voucher';
+  document.getElementById('drawerBody').innerHTML = `
+    <div class="receipt-box" id="printableReceiptArea">
+      <div class="receipt-head">
+        <h4>${esc(store.name)}</h4>
+        <div class="muted">Tanzania Stock & Point-of-Sale Receipt</div>
+        <div style="margin-top:6px;"><span class="tag ${isSale ? 'ok' : 'low'}">${isSale ? 'PAID SALE RECEIPT' : 'STOCK RECEIVED'}</span></div>
+      </div>
+
+      <div class="receipt-line"><span>Receipt / Ref #:</span><span>${esc(m.id.toUpperCase())}</span></div>
+      <div class="receipt-line"><span>Date (DD/MM/YYYY):</span><span>${esc(isoToDDMMYYYY(m.date))}</span></div>
+      <div class="receipt-line"><span>Time:</span><span>${esc(m.time)} EAT</span></div>
+      <div class="receipt-line"><span>Customer Name:</span><span>${esc(m.customerName || 'Walk-in Customer')}</span></div>
+      <div class="receipt-line"><span>Payment Method:</span><span>${esc(m.paymentMethod || 'Cash')}</span></div>
+      <div class="receipt-line"><span>Served By:</span><span>${esc(m.by)}</span></div>
+
+      <div style="margin:12px 0;border-top:1px dashed #cbd5e1;padding-top:10px;">
+        <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;margin-bottom:6px;">Itemized Breakdown</div>
+        <div class="receipt-line">
+          <span><b>${esc(m.productName)}</b> <span class="muted">(${esc(m.sku || 'SKU')})</span></span>
+          <span>${qty} ${esc(m.unit || 'pcs')} × ${formatTZS(unitVal)}</span>
+        </div>
+      </div>
+
+      <div class="receipt-total">
+        <span>TOTAL (${isSale ? 'PAID' : 'COST'})</span>
+        <span>${formatTZS(totalVal)}</span>
+      </div>
+
+      ${(isSale && isAdmin()) ? `
+      <div class="receipt-line" style="margin-top:8px;font-size:12px;color:#64748b;">
+        <span>Estimated Gross Profit:</span>
+        <span style="color:#15803d;">+${formatTZS(profitVal)}</span>
+      </div>` : ''}
+
+      <div class="receipt-line" style="border-bottom:none;margin-top:6px;">
+        <span>Note / Remarks:</span>
+        <span>${esc(m.note || '—')}</span>
+      </div>
+
+      <div style="text-align:center;margin-top:16px;padding-top:10px;border-top:1px dashed #cbd5e1;font-size:11.5px;color:#64748b;">
+        Asante kwa kufanya biashara nasi! · ${esc(store.name)}
+      </div>
+    </div>
+  `;
+
+  document.getElementById('drawerFooter').innerHTML = `
+    <button class="btn-neutral" onclick="shareSingleReceiptWhatsApp('${esc(m.id)}')">📲 WhatsApp</button>
+    <button class="btn-primary" onclick="printSingleReceipt('${esc(m.id)}')">🖨️ Print / PDF Receipt</button>
+  `;
+
+  document.getElementById('drawerBg').classList.add('show');
+}
+
+function closeReceiptDrawer() {
+  document.getElementById('drawerBg').classList.remove('show');
+  activeReceiptMovId = null;
+}
+
+function printSingleReceipt(movId) {
+  const m = getStoreMovements().find(x => x.id === movId);
+  if (!m) return;
+  const store = getCurrentStore();
+  const qty = Math.abs(m.qty || m.change);
+  const isSale = m.type === 'sale';
+  const unitVal = isSale ? m.unitPrice : m.unitCost;
+  const totalVal = m.totalAmount || (qty * unitVal);
+
+  const w = window.open('', '_blank', 'width=460,height=640');
+  if (!w) { alert('Please allow pop-ups to print or save PDF receipts.'); return; }
+  w.document.write(`<!DOCTYPE html><html><head><title>Receipt ${esc(m.id)}</title>
+    <style>
+      body { font-family: system-ui, sans-serif; padding: 24px; color: #0f172a; max-width: 380px; margin: 0 auto; }
+      .box { border: 1px dashed #64748b; padding: 18px; border-radius: 8px; }
+      h2 { text-align: center; margin: 0 0 4px; font-size: 18px; }
+      .sub { text-align: center; color: #64748b; font-size: 12px; margin-bottom: 14px; border-bottom: 1px dashed #cbd5e1; padding-bottom: 10px; }
+      .row { display: flex; justify-content: space-between; padding: 5px 0; font-size: 13px; border-bottom: 1px solid #f1f5f9; }
+      .tot { display: flex; justify-content: space-between; padding: 12px 0 4px; font-size: 16px; font-weight: 800; border-top: 2px solid #0f172a; margin-top: 10px; }
+      .foot { text-align: center; font-size: 11px; color: #64748b; margin-top: 16px; }
+    </style></head><body>
+    <div class="box">
+      <h2>${esc(store.name)}</h2>
+      <div class="sub">Official Receipt · Ref: ${esc(m.id.toUpperCase())}</div>
+      <div class="row"><span>Date:</span><b>${esc(isoToDDMMYYYY(m.date))} ${esc(m.time)}</b></div>
+      <div class="row"><span>Customer:</span><b>${esc(m.customerName || 'Walk-in Customer')}</b></div>
+      <div class="row"><span>Payment Method:</span><b>${esc(m.paymentMethod || 'Cash')}</b></div>
+      <div class="row"><span>Served By:</span><b>${esc(m.by)}</b></div>
+      <div class="row"><span>Item:</span><b>${esc(m.productName)} (${esc(m.sku)})</b></div>
+      <div class="row"><span>Qty × Unit Price:</span><b>${qty} ${esc(m.unit)} × ${formatTZS(unitVal)}</b></div>
+      <div class="tot"><span>TOTAL</span><span>${formatTZS(totalVal)}</span></div>
+      <div class="row"><span>Note:</span><span>${esc(m.note || '—')}</span></div>
+      <div class="foot">Asante sana! · Generated ${isoToDDMMYYYY(todayISO())}</div>
+    </div>
+    <script>window.onload = () => { window.print(); };<\/script>
+  </body></html>`);
+  w.document.close();
+}
+
+function shareSingleReceiptWhatsApp(movId) {
+  const m = getStoreMovements().find(x => x.id === movId);
+  if (!m) return;
+  const store = getCurrentStore();
+  const qty = Math.abs(m.qty || m.change);
+  const text = [
+    `🧾 *${store.name} — Sale Receipt*`,
+    `Ref: ${m.id.toUpperCase()}`,
+    `Date: ${isoToDDMMYYYY(m.date)} ${m.time}`,
+    `Customer: ${m.customerName || 'Walk-in Customer'}`,
+    `Payment: ${m.paymentMethod || 'Cash'}`,
+    `Item: ${m.productName} (${qty} ${m.unit} @ ${formatTZS(m.unitPrice)})`,
+    `*TOTAL: ${formatTZS(m.totalAmount)}*`,
+    `Served by: ${m.by}`
+  ].join('\n');
+  window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+}
+
+/* ============================================================
+   EXPORT ENGINE: PER-TABLE & GLOBAL CSV / PDF EXPORTS
+   ============================================================ */
+function downloadCSVFile(filename, headers, rows) {
+  const escapeCSV = val => {
+    const s = String(val ?? '');
+    if (/[",\n\r]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+    return s;
+  };
+  const lines = [
+    headers.map(escapeCSV).join(','),
+    ...rows.map(r => r.map(escapeCSV).join(','))
+  ];
+  const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast(`Downloaded ${filename}`);
+}
+
+function openPrintablePDFTable(title, subtitle, headers, rows, numericCols = []) {
+  const store = getCurrentStore();
+  const w = window.open('', '_blank', 'width=900,height=700');
+  if (!w) { alert('Please allow pop-ups to download/print PDF reports.'); return; }
+  const numSet = new Set(numericCols);
+  w.document.write(`<!DOCTYPE html><html><head><title>${esc(title)} — ${esc(store.name)}</title>
+    <style>
+      body { font-family: system-ui, -apple-system, sans-serif; padding: 28px; color: #0f172a; }
+      .head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 16px; }
+      h1 { font-size: 20px; margin: 0 0 4px; }
+      .sub { font-size: 12.5px; color: #475569; }
+      table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 10px; }
+      th { text-align: left; padding: 8px; background: #f1f5f9; border-bottom: 2px solid #cbd5e1; font-size: 11px; text-transform: uppercase; }
+      td { text-align: left; padding: 8px; border-bottom: 1px solid #e2e8f0; }
+      th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+      tr:last-child td { font-weight: 700; border-top: 2px solid #0f172a; background: #f8fafc; }
+    </style></head><body>
+    <div class="head">
+      <div>
+        <h1>${esc(store.name)} — ${esc(title)}</h1>
+        <div class="sub">${esc(subtitle)}</div>
+      </div>
+      <div class="sub" style="text-align:right;">
+        Date Generated: <b>${isoToDDMMYYYY(todayISO())} ${nowTime()}</b><br>
+        Generated By: <b>${esc(session?.user?.name || 'Admin')}</b>
+      </div>
+    </div>
+    <table>
+      <thead><tr>${headers.map((h, i) => `<th class="${numSet.has(i) ? 'num' : ''}">${esc(h)}</th>`).join('')}</tr></thead>
+      <tbody>
+        ${rows.map(r => `<tr>${r.map((cell, i) => `<td class="${numSet.has(i) ? 'num' : ''}">${esc(cell)}</td>`).join('')}</tr>`).join('')}
+      </tbody>
+    </table>
+    <script>window.onload = () => { window.print(); };<\/script>
+  </body></html>`);
+  w.document.close();
+}
+
+function getDailySalesExportData() {
+  const { rangeSales, today } = getFilteredReportContext();
+  const dailyMap = {};
+  let gCount = 0, gUnits = 0, gRev = 0, gCost = 0;
+  rangeSales.forEach(m => {
+    const d = m.date || today;
+    if (!dailyMap[d]) dailyMap[d] = { date: d, count: 0, units: 0, revenue: 0, cost: 0 };
+    const qty = Math.abs(m.qty || m.change);
+    const rev = m.totalAmount || (qty * m.unitPrice);
+    const cst = qty * (m.unitCost || 0);
+    dailyMap[d].count += 1;
+    dailyMap[d].units += qty;
+    dailyMap[d].revenue += rev;
+    dailyMap[d].cost += cst;
+    gCount += 1; gUnits += qty; gRev += rev; gCost += cst;
+  });
+  const list = Object.values(dailyMap).sort((a, b) => b.date.localeCompare(a.date));
+  const headers = ['Date (DD/MM/YYYY)', 'Transactions', 'Units Sold', 'Daily Sales Total (TZS)', 'Cost of Goods (TZS)', 'Daily Profit (TZS)'];
+  const rows = list.map(d => [
+    isoToDDMMYYYY(d.date),
+    d.count,
+    d.units,
+    Math.round(d.revenue),
+    Math.round(d.cost),
+    Math.round(d.revenue - d.cost)
+  ]);
+  rows.push(['GRAND TOTAL', gCount, gUnits, Math.round(gRev), Math.round(gCost), Math.round(gRev - gCost)]);
+  return { headers, rows };
+}
+
+function exportDailySalesCSV() {
+  const { headers, rows } = getDailySalesExportData();
+  downloadCSVFile(`daily_sales_${isoToDDMMYYYY(todayISO()).replace(/\//g,'-')}.csv`, headers, rows);
+}
+
+function exportDailySalesPDF() {
+  const { headers, rows } = getDailySalesExportData();
+  const formattedRows = rows.map(r => [r[0], r[1], r[2], formatTZS(r[3]), formatTZS(r[4]), formatTZS(r[5])]);
+  openPrintablePDFTable('History of Sales Per Day', `Category: ${reportCatFilter} · Range: ${reportRangePreset}`, headers, formattedRows, [1,2,3,4,5]);
+}
+
+function getDetailedSalesExportData() {
+  const { rangeSales } = getFilteredReportContext();
+  const list = reportDateFilter ? rangeSales.filter(m => m.date === reportDateFilter) : rangeSales;
+  const headers = ['Date (DD/MM/YYYY)', 'Time', 'SKU', 'Product', 'Qty Sold', 'Unit Price (TZS)', 'Sale Total (TZS)', 'Customer', 'Payment Method', 'Sold By', 'Note'];
+  let tUnits = 0, tRev = 0;
+  const rows = list.map(m => {
+    const qty = Math.abs(m.qty || m.change);
+    tUnits += qty;
+    tRev += (m.totalAmount || 0);
+    return [
+      isoToDDMMYYYY(m.date),
+      m.time,
+      m.sku,
+      m.productName,
+      `${qty} ${m.unit || ''}`,
+      Math.round(m.unitPrice),
+      Math.round(m.totalAmount),
+      m.customerName || 'Walk-in Customer',
+      m.paymentMethod || 'Cash',
+      m.by,
+      m.note || ''
+    ];
+  });
+  rows.push(['TOTAL', '', '', `${list.length} sale(s)`, tUnits, '', Math.round(tRev), '', '', '', '']);
+  return { headers, rows };
+}
+
+function exportDetailedSalesCSV() {
+  const { headers, rows } = getDetailedSalesExportData();
+  downloadCSVFile(`detailed_sales_log_${isoToDDMMYYYY(todayISO()).replace(/\//g,'-')}.csv`, headers, rows);
+}
+
+function exportDetailedSalesPDF() {
+  const { headers, rows } = getDetailedSalesExportData();
+  const formattedRows = rows.map(r => [
+    r[0], r[1], r[2], r[3], r[4],
+    r[5] !== '' ? formatTZS(r[5]) : '—',
+    formatTZS(r[6]),
+    r[7], r[8], r[9], r[10]
+  ]);
+  openPrintablePDFTable('Detailed Sales Log', reportDateFilter ? `Filtered Date: ${isoToDDMMYYYY(reportDateFilter)}` : 'All Selected Dates', headers, formattedRows, [4,5,6]);
+}
+
+function getCategoryValueExportData() {
+  const { filteredProducts } = getFilteredReportContext();
+  const cats = {};
+  filteredProducts.forEach(p => {
+    const c = p.cat || 'General';
+    if (!cats[c]) cats[c] = { count:0, units:0, cost:0, retail:0 };
+    cats[c].count++;
+    cats[c].units += p.onHand;
+    cats[c].cost += p.onHand * (Number(p.cost) || 0);
+    cats[c].retail += p.onHand * (Number(p.price) || 0);
+  });
+  const headers = ['Category', 'Products', 'Units', 'Cost Value (TZS)', 'Retail Value (TZS)', 'Potential Margin (TZS)'];
+  let tC = 0, tU = 0, tCost = 0, tRetail = 0;
+  const rows = Object.entries(cats).map(([c, d]) => {
+    tC += d.count; tU += d.units; tCost += d.cost; tRetail += d.retail;
+    return [c, d.count, d.units, Math.round(d.cost), Math.round(d.retail), Math.round(d.retail - d.cost)];
+  });
+  rows.push(['TOTAL', tC, tU, Math.round(tCost), Math.round(tRetail), Math.round(tRetail - tCost)]);
+  return { headers, rows };
+}
+
+function exportCategoryValueCSV() {
+  const { headers, rows } = getCategoryValueExportData();
+  downloadCSVFile(`inventory_category_valuation_${isoToDDMMYYYY(todayISO()).replace(/\//g,'-')}.csv`, headers, rows);
+}
+
+function exportCategoryValuePDF() {
+  const { headers, rows } = getCategoryValueExportData();
+  const formattedRows = rows.map(r => [r[0], r[1], r[2], formatTZS(r[3]), formatTZS(r[4]), formatTZS(r[5])]);
+  openPrintablePDFTable('Inventory Value by Category', `Store Valuation Report`, headers, formattedRows, [1,2,3,4,5]);
+}
+
+function getSlowMoversExportData() {
+  const { allMovs, filteredProducts } = getFilteredReportContext();
+  const soldIds = new Set(allMovs.map(m => m.pid));
+  const slow = filteredProducts.filter(p => !soldIds.has(p.id) && p.onHand > 0);
+  const headers = ['Product', 'SKU', 'Unit', 'On Hand', 'Tied-up Cost (TZS)'];
+  let totalTied = 0;
+  const rows = slow.map(p => {
+    const tied = p.onHand * (Number(p.cost) || 0);
+    totalTied += tied;
+    return [p.name, p.sku, p.loc, p.onHand, Math.round(tied)];
+  });
+  rows.push(['TOTAL', `${slow.length} item(s)`, '', '', Math.round(totalTied)]);
+  return { headers, rows };
+}
+
+function exportSlowMoversCSV() {
+  const { headers, rows } = getSlowMoversExportData();
+  downloadCSVFile(`slow_moving_items_${isoToDDMMYYYY(todayISO()).replace(/\//g,'-')}.csv`, headers, rows);
+}
+
+function exportSlowMoversPDF() {
+  const { headers, rows } = getSlowMoversExportData();
+  const formattedRows = rows.map(r => [r[0], r[1], r[2], r[3], formatTZS(r[4])]);
+  openPrintablePDFTable('Slow-Moving Items', 'Items with zero logged sales', headers, formattedRows, [3,4]);
+}
+
+function exportStockCSV() {
+  const list = getStoreProducts();
+  const headers = ['SKU', 'Product', 'Category', 'Unit', 'On Hand', 'Available', 'Reorder Level', 'Unit Cost (TZS)', 'Selling Price (TZS)', 'Retail Value (TZS)'];
+  let totVal = 0;
+  const rows = list.map(p => {
+    const val = p.onHand * p.price;
+    totVal += val;
+    return [p.sku, p.name, p.cat, p.loc, p.onHand, avail(p), p.reorder, p.cost, p.price, val];
+  });
+  rows.push(['TOTAL', `${list.length} Products`, '', '', '', '', '', '', '', totVal]);
+  downloadCSVFile(`stock_inventory_${isoToDDMMYYYY(todayISO()).replace(/\//g,'-')}.csv`, headers, rows);
+}
+
+function exportMovementsCSV() {
+  const allMovs = getStoreMovements();
+  const headers = ['Date (DD/MM/YYYY)', 'Time', 'Product', 'SKU', 'Type', 'Qty Change', 'Unit', 'Total Amount (TZS)', 'Customer', 'Payment Method', 'By', 'Note'];
+  const rows = allMovs.map(m => [
+    isoToDDMMYYYY(m.date), m.time, m.productName, m.sku, m.type.toUpperCase(),
+    m.change, m.unit, Math.round(m.totalAmount), m.customerName || 'Walk-in', m.paymentMethod || 'Cash', m.by, m.note
+  ]);
+  downloadCSVFile(`stock_movements_${isoToDDMMYYYY(todayISO()).replace(/\//g,'-')}.csv`, headers, rows);
+}
+
+function exportNeedsAttentionCSV() {
+  const att = getStoreProducts().filter(p => avail(p) <= p.reorder);
+  const headers = ['SKU', 'Product', 'Category', 'On Hand', 'Available', 'Reorder Level', 'Suggested Order', 'Supplier'];
+  const rows = att.map(p => [p.sku, p.name, p.cat, p.onHand, avail(p), p.reorder, Math.max(p.reorder * 2 - avail(p), 1), p.supplier || '']);
+  downloadCSVFile(`restock_alerts_${isoToDDMMYYYY(todayISO()).replace(/\//g,'-')}.csv`, headers, rows);
+}
+
+function exportCurrentViewCSV() {
+  if (currentView === 'reports') return exportDetailedSalesCSV();
+  if (currentView === 'movements') return exportMovementsCSV();
+  if (currentView === 'alerts') return exportNeedsAttentionCSV();
+  return exportStockCSV();
+}
+
+function exportCurrentViewPDF() {
+  if (currentView === 'reports') return exportDailySalesPDF();
+  if (currentView === 'movements') {
+    const allMovs = getStoreMovements();
+    const headers = ['Date (DD/MM/YYYY)', 'Time', 'Product', 'Type', 'Change', 'Amount (TZS)', 'By', 'Note'];
+    const rows = allMovs.map(m => [isoToDDMMYYYY(m.date), m.time, m.productName, m.type.toUpperCase(), `${m.change > 0 ? '+' : ''}${m.change} ${m.unit}`, formatTZS(m.totalAmount), m.by, m.note || '']);
+    return openPrintablePDFTable('Stock Movements Log', `Total Movements: ${allMovs.length}`, headers, rows, [4,5]);
+  }
+  const list = getStoreProducts();
+  const headers = ['SKU', 'Product', 'Category', 'Unit', 'On Hand', 'Reorder At', 'Price (TZS)', 'Total Value (TZS)'];
+  let tot = 0;
+  const rows = list.map(p => {
+    const v = p.onHand * p.price;
+    tot += v;
+    return [p.sku, p.name, p.cat, p.loc, p.onHand, p.reorder, formatTZS(p.price), formatTZS(v)];
+  });
+  rows.push(['TOTAL', `${list.length} Products`, '', '', '', '', '', formatTZS(tot)]);
+  openPrintablePDFTable('Stock Inventory Report', `Current Stock & Valuation`, headers, rows, [4,5,6,7]);
 }
 
 /* ============================================================
@@ -1443,7 +2474,7 @@ function modalSave() {
   if (modalAction) modalAction();
 }
 
-function recordStockMovement(p, type, qty, noteText) {
+function recordStockMovement(p, type, qty, noteText, extra = {}) {
   const isSale = type === 'sale';
   const signedChange = isSale ? -qty : +qty;
   p.onHand += signedChange;
@@ -1456,6 +2487,7 @@ function recordStockMovement(p, type, qty, noteText) {
     pid: p.id,
     sku: p.sku,
     productName: p.name,
+    cat: p.cat,
     unit: p.loc,
     by: session.user.name,
     type: isSale ? 'sale' : 'restock',
@@ -1464,6 +2496,8 @@ function recordStockMovement(p, type, qty, noteText) {
     unitPrice: p.price,
     unitCost: p.cost,
     totalAmount: qty * (isSale ? p.price : p.cost),
+    customerName: extra.customerName || (isSale ? 'Walk-in Customer' : (p.supplier || 'Supplier')),
+    paymentMethod: extra.paymentMethod || 'Cash',
     note: noteText || (isSale ? `Counter sale (${formatTZS(qty * p.price)})` : 'Supplier delivery')
   });
 
@@ -1479,14 +2513,28 @@ function openSell(pid) {
   openModal(
     `Sell — ${p.name}`,
     `SKU ${p.sku} · Available: ${avail(p)} ${p.loc} · Price: ${formatTZS(p.price)}`,
-    `<label>Quantity sold (${esc(p.loc)})</label><input type="number" id="fQty" min="1" max="${Math.max(1, avail(p))}" value="1">
-     <label>Note (optional)</label><input type="text" id="fNote" placeholder="e.g. Counter sale / Cash">`,
+    `<div class="modal-row">
+       <div><label>Quantity sold (${esc(p.loc)})</label><input type="number" id="fQty" min="1" max="${Math.max(1, avail(p))}" value="1"></div>
+       <div><label>Payment Method</label>
+         <select id="fPayMethod">
+           <option value="Cash">Cash (TZS)</option>
+           <option value="M-Pesa / Lipa Namba">M-Pesa / Lipa Namba</option>
+           <option value="Airtel Money">Airtel Money</option>
+           <option value="Tigo Pesa">Tigo Pesa / Mixx</option>
+           <option value="Bank Transfer">Bank / Card</option>
+         </select>
+       </div>
+     </div>
+     <label>Customer Name (optional)</label><input type="text" id="fCust" placeholder="Walk-in Customer">
+     <label>Note (optional)</label><input type="text" id="fNote" placeholder="e.g. Counter sale">`,
     () => {
       const qty = Math.abs(parseInt(document.getElementById('fQty').value, 10)) || 0;
       if (qty < 1) { alert('Enter a valid quantity.'); return; }
       if (qty > p.onHand) { alert(`Not enough stock on hand (${p.onHand} ${p.loc}).`); return; }
+      const customerName = document.getElementById('fCust').value.trim() || 'Walk-in Customer';
+      const paymentMethod = document.getElementById('fPayMethod').value || 'Cash';
       const note = document.getElementById('fNote').value.trim();
-      recordStockMovement(p, 'sale', qty, note);
+      recordStockMovement(p, 'sale', qty, note, { customerName, paymentMethod });
       closeModal();
       renderView(currentView);
       showToast(`Sold ${qty} ${p.loc} of ${p.name} (${formatTZS(qty * p.price)})`);
@@ -1525,7 +2573,18 @@ function openQuickMovementModal(type) {
     isSale ? 'Record Sale' : 'Record Restock',
     isSale ? 'Select a product and quantity sold.' : 'Select a product and quantity received.',
     `<label>Product</label><select id="fPid">${opts}</select>
-     <label>Quantity</label><input type="number" id="fQty" min="1" value="1">
+     <div class="modal-row">
+       <div><label>Quantity</label><input type="number" id="fQty" min="1" value="1"></div>
+       ${isSale ? `<div><label>Payment Method</label>
+         <select id="fPayMethod">
+           <option value="Cash">Cash (TZS)</option>
+           <option value="M-Pesa / Lipa Namba">M-Pesa / Lipa Namba</option>
+           <option value="Airtel Money">Airtel Money</option>
+           <option value="Tigo Pesa">Tigo Pesa / Mixx</option>
+           <option value="Bank Transfer">Bank / Card</option>
+         </select></div>` : `<div><label>Supplier</label><input type="text" id="fCust" placeholder="Supplier"></div>`}
+     </div>
+     ${isSale ? `<label>Customer Name (optional)</label><input type="text" id="fCust" placeholder="Walk-in Customer">` : ''}
      <label>Note (optional)</label><input type="text" id="fNote" placeholder="${isSale ? 'e.g. Counter sale' : 'e.g. Supplier delivery'}">`,
     () => {
       const pid = Number(document.getElementById('fPid').value);
@@ -1534,8 +2593,10 @@ function openQuickMovementModal(type) {
       const qty = Math.abs(parseInt(document.getElementById('fQty').value, 10)) || 0;
       if (qty < 1) { alert('Enter a valid quantity.'); return; }
       if (isSale && qty > p.onHand) { alert(`Not enough stock on hand (${p.onHand} ${p.loc}).`); return; }
+      const customerName = document.getElementById('fCust')?.value.trim() || (isSale ? 'Walk-in Customer' : (p.supplier || 'Supplier'));
+      const paymentMethod = document.getElementById('fPayMethod')?.value || 'Cash';
       const note = document.getElementById('fNote').value.trim();
-      recordStockMovement(p, isSale ? 'sale' : 'restock', qty, note);
+      recordStockMovement(p, isSale ? 'sale' : 'restock', qty, note, { customerName, paymentMethod });
       closeModal();
       renderView(currentView);
       showToast(isSale ? `Sold ${qty} ${p.loc} of ${p.name}` : `Restocked +${qty} ${p.loc} of ${p.name}`);
