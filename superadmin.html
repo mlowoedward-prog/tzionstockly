@@ -245,7 +245,7 @@
     <button onclick="doLogin()">Sign In</button>
     <div id="loginErr" class="login-err hidden"></div>
     <div class="login-hint">
-      Super Admin: <b>super@platform.com</b> / <b>super123</b><br>
+      <b>Platform Owner sign-in</b><br>
       <span style="display:inline-block;margin-top:6px;"><a href="index.html">&larr; Back to Store Portal</a></span>
     </div>
   </div>
@@ -327,18 +327,83 @@ const STORAGE_KEYS = {
   SUPER_SESSION: 'tzion_portal_super_session'
 };
 
+
+/* ============================================================
+   PASSWORD HASHING (no plaintext passwords stored or synced)
+   ============================================================ */
+function sha256Hex(str) {
+  const msg = unescape(encodeURIComponent(str));
+  const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const bytes = [];
+  for (let i = 0; i < msg.length; i++) bytes.push(msg.charCodeAt(i));
+  const bitLen = bytes.length * 8;
+  bytes.push(0x80);
+  while (bytes.length % 64 !== 56) bytes.push(0);
+  const hi = Math.floor(bitLen / 0x100000000), lo = bitLen >>> 0;
+  for (let i = 3; i >= 0; i--) bytes.push((hi >>> (i * 8)) & 255);
+  for (let i = 3; i >= 0; i--) bytes.push((lo >>> (i * 8)) & 255);
+  const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+  for (let off = 0; off < bytes.length; off += 64) {
+    const w = new Array(64);
+    for (let i = 0; i < 16; i++) w[i] = (bytes[off+i*4]<<24)|(bytes[off+i*4+1]<<16)|(bytes[off+i*4+2]<<8)|bytes[off+i*4+3];
+    for (let i = 16; i < 64; i++) {
+      const s0 = rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3);
+      const s1 = rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);
+      w[i] = (w[i-16]+s0+w[i-7]+s1)|0;
+    }
+    let [a,b,c,d,e,f,g,h] = H;
+    for (let i = 0; i < 64; i++) {
+      const S1 = rotr(e,6)^rotr(e,11)^rotr(e,25);
+      const ch = (e&f)^(~e&g);
+      const t1 = (h+S1+ch+K[i]+w[i])|0;
+      const S0 = rotr(a,2)^rotr(a,13)^rotr(a,22);
+      const maj = (a&b)^(a&c)^(b&c);
+      const t2 = (S0+maj)|0;
+      h=g; g=f; f=e; e=(d+t1)|0; d=c; c=b; b=a; a=(t1+t2)|0;
+    }
+    H[0]=(H[0]+a)|0; H[1]=(H[1]+b)|0; H[2]=(H[2]+c)|0; H[3]=(H[3]+d)|0;
+    H[4]=(H[4]+e)|0; H[5]=(H[5]+f)|0; H[6]=(H[6]+g)|0; H[7]=(H[7]+h)|0;
+  }
+  return H.map(x => (x >>> 0).toString(16).padStart(8, '0')).join('');
+}
+
+function hashPass(email, plain) {
+  return 'sha256$' + sha256Hex('tzion:v1:' + String(email || '').toLowerCase() + ':' + plain);
+}
+
+function verifyPass(user, plain) {
+  if (!user) return false;
+  if (user.passHash) return user.passHash === hashPass(user.email, plain);
+  return typeof user.pass === 'string' && user.pass === plain; // legacy record, migrated on next load
+}
+
+// Converts legacy plaintext "pass" fields into "passHash". Returns the same array.
+function migrateUserPasswords(list) {
+  let changed = false;
+  (list || []).forEach(u => {
+    if (u && typeof u.pass === 'string') {
+      if (!u.passHash) u.passHash = hashPass(u.email, u.pass);
+      delete u.pass;
+      changed = true;
+    }
+  });
+  if (changed) window._pwMigrated = true;
+  return list;
+}
+
 const CLOUD_ANCHOR_ID = '10000000-0000-0000-0000-000000000001';
-const SUPER = { email:'super@platform.com', altEmail:'superadmin@tzionstockly.com', pass:'super123', name:'Platform Owner' };
+const SUPER = { email:'super@platform.com', altEmail:'superadmin@tzionstockly.com', passHash:'sha256$8c62d1f64a459c344e5861a9c27f9ea2c9e4fcbe09db5ec73b1b61356c55709a', name:'Platform Owner' };
 
 const DEFAULT_STORES = [
   { id:'store-jawiza-001', name:'Jawiza Store', owner:'Jawiza Admin', active:true }
 ];
 
 const DEFAULT_USERS = [
-  { id:'u1', username:'admin', name:'Jawiza Admin', email:'admin@jawiza.com', pass:'Jawiza@Admin2026', role:'admin', storeId:'store-jawiza-001' },
-  { id:'u2', username:'maria', name:'Maria',        email:'maria@jawiza.com', pass:'Maria@Jawiza2026', role:'staff', storeId:'store-jawiza-001' },
-  { id:'u3', username:'demo_admin', name:'Alice Admin', email:'admin@store.com', pass:'admin123', role:'admin', storeId:'store-jawiza-001' },
-  { id:'u4', username:'demo_staff', name:'Sam Staff',   email:'staff@store.com', pass:'staff123', role:'staff', storeId:'store-jawiza-001' }
+  { id:'u1', username:'admin', name:'Jawiza Admin', email:'admin@jawiza.com', passHash:'sha256$94e59294f5ec327407973afc038a46ff955742e9ea5b8c2a564626e169102816', role:'admin', storeId:'store-jawiza-001' },
+  { id:'u2', username:'maria', name:'Maria',        email:'maria@jawiza.com', passHash:'sha256$be153e8f1556b19c4af67e7db7a8564d88b5e74968f797b859729b5c69906f67', role:'staff', storeId:'store-jawiza-001' },
+  { id:'u3', username:'demo_admin', name:'Alice Admin', email:'admin@store.com', passHash:'sha256$d0667d1ed295a82cec9a0bfbe8a90df89ac7da994feb23bdce38cb2078420354', role:'admin', storeId:'store-jawiza-001' },
+  { id:'u4', username:'demo_staff', name:'Sam Staff',   email:'staff@store.com', passHash:'sha256$c21bc445b53a63ab3201afee11a9102e11d0dffd73c2259f9b259abe68e35de5', role:'staff', storeId:'store-jawiza-001' }
 ];
 
 const DEFAULT_PRODUCTS = [
@@ -371,6 +436,8 @@ function loadState() {
   }
   try { stores = JSON.parse(localStorage.getItem(STORAGE_KEYS.STORES)) || DEFAULT_STORES; } catch(e) { stores = DEFAULT_STORES; }
   try { users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS)) || DEFAULT_USERS; } catch(e) { users = DEFAULT_USERS; }
+  users = migrateUserPasswords(users);
+  if (window._pwMigrated) localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
   try { products = JSON.parse(localStorage.getItem(STORAGE_KEYS.PRODUCTS)) || DEFAULT_PRODUCTS; } catch(e) { products = DEFAULT_PRODUCTS; }
   try { movements = JSON.parse(localStorage.getItem(STORAGE_KEYS.MOVEMENTS)) || []; } catch(e) { movements = []; }
   try { deletedSkus = JSON.parse(localStorage.getItem(STORAGE_KEYS.DELETED)) || []; } catch(e) { deletedSkus = []; }
@@ -453,6 +520,7 @@ const CloudSync = {
               }
             }
             if (Array.isArray(cloudEnv.users) && cloudEnv.users.length > 0) {
+              cloudEnv.users = migrateUserPasswords(cloudEnv.users);
               if (JSON.stringify(users) !== JSON.stringify(cloudEnv.users)) {
                 users = cloudEnv.users;
                 changed = true;
@@ -518,6 +586,28 @@ const CloudSync = {
   async pushCloudEnvelope() {
     if (!navigator.onLine) return;
     try {
+      // Merge movements/deleted SKUs already in the cloud so devices never overwrite each other's history
+      try {
+        const r = await fetch(`${this.url}/rest/v1/products?id=eq.${CLOUD_ANCHOR_ID}&select=barcode`, { headers: this.headers() });
+        if (r.ok) {
+          const rows = await r.json();
+          const raw = rows && rows[0] && rows[0].barcode;
+          if (raw && raw.startsWith('{')) {
+            const env = JSON.parse(raw);
+            if (env && env.__tzion_cloud_v3) {
+              if (Array.isArray(env.movements)) {
+                env.movements.forEach(cm => {
+                  if (!movements.some(m => m.id === cm.id)) movements.push(normalizeMovement(cm));
+                });
+                movements.sort((a, b) => (`${b.date} ${b.time}`).localeCompare(`${a.date} ${a.time}`));
+              }
+              if (Array.isArray(env.deletedSkus)) {
+                env.deletedSkus.forEach(sku => { if (!deletedSkus.includes(sku)) deletedSkus.push(sku); });
+              }
+            }
+          }
+        }
+      } catch (e) {}
       const baseSkus = new Set(DEFAULT_PRODUCTS.map(d => d.sku));
       const extraProducts = products.filter(p => !p.supabaseId && !baseSkus.has(p.sku) && !deletedSkus.includes(p.sku));
       const envelope = JSON.stringify({
@@ -525,7 +615,7 @@ const CloudSync = {
         updatedAt: new Date().toISOString(),
         deletedSkus,
         extraProducts,
-        movements: movements.slice(0, 250),
+        movements: movements.slice(0, 1000),
         stores,
         users
       });
@@ -551,7 +641,7 @@ async function doLogin() {
   const pass  = document.getElementById('loginPass').value;
   const err   = document.getElementById('loginErr');
   const validUser = (email === SUPER.email || email === SUPER.altEmail || email === 'superadmin');
-  if (!validUser || pass !== SUPER.pass) {
+  if (!validUser || hashPass(SUPER.email, pass) !== SUPER.passHash) {
     err.textContent = 'Invalid Super Admin credentials.';
     err.classList.remove('hidden');
     return;
@@ -803,7 +893,7 @@ function openCreateAdmin(sid) {
       const pass = document.getElementById('fPass').value;
       if (!name || !email || pass.length < 4) { alert('Name, email, and a password of 4+ chars are required.'); return; }
       if (users.some(u => u.email.toLowerCase() === email)) { alert('Email already exists.'); return; }
-      users.push({ id:'u_' + Date.now(), username, name, email, pass, role:'admin', storeId:sid });
+      users.push({ id:'u_' + Date.now(), username, name, email, passHash: hashPass(email, pass), role:'admin', storeId:sid });
       saveState();
       CloudSync.pushCloudEnvelope();
       closeModal();
@@ -829,7 +919,7 @@ function openResetAdminPassword(sid) {
       const pass = document.getElementById('fPass').value;
       if (pass.length < 4) { alert('Password must be at least 4 characters.'); return; }
       const target = users.find(u => u.id === uid);
-      if (target) target.pass = pass;
+      if (target) { target.passHash = hashPass(target.email, pass); delete target.pass; }
       saveState();
       CloudSync.pushCloudEnvelope();
       closeModal();
@@ -858,7 +948,7 @@ function openCreateUser() {
       const storeId = document.getElementById('fStore').value;
       if (!name || !email || pass.length < 4) { alert('Name, email, and a password of 4+ chars are required.'); return; }
       if (users.some(u => u.email.toLowerCase() === email)) { alert('Email already exists.'); return; }
-      users.push({ id:'u_' + Date.now(), username, name, email, pass, role, storeId });
+      users.push({ id:'u_' + Date.now(), username, name, email, passHash: hashPass(email, pass), role, storeId });
       saveState();
       CloudSync.pushCloudEnvelope();
       closeModal();
@@ -878,7 +968,7 @@ function openResetPassword(uid) {
     () => {
       const pass = document.getElementById('fPass').value;
       if (pass.length < 4) { alert('Password must be at least 4 characters.'); return; }
-      u.pass = pass;
+      u.passHash = hashPass(u.email, pass); delete u.pass;
       saveState();
       CloudSync.pushCloudEnvelope();
       closeModal();
@@ -906,7 +996,7 @@ window.addEventListener('DOMContentLoaded', async () => {
       enterApp();
     }
   } catch(e) {}
-  setInterval(() => CloudSync.pullAll(false), 3000);
+  setInterval(() => { if (!document.hidden) CloudSync.pullAll(false); }, 15000);
   window.addEventListener('online', () => CloudSync.pullAll(false));
   window.addEventListener('focus', () => CloudSync.pullAll(false));
 });
