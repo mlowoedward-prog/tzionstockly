@@ -680,7 +680,7 @@ const EXCEL_SEED = [
   { id:51, name:'Mafuta – dumu 3L',                 qty:2,   cat:'Cooking Oils', verify:true,  price:0 },
   { id:52, name:'Mafuta – dumu 10L',                qty:1,   cat:'Cooking Oils', verify:true,  price:0 },
   { id:53, name:'Mawese',                           qty:14,  cat:'Cooking Oils', verify:false, price:0 },
-  { id:54, name:'Mayai kienyeji',                   qty:3,   cat:'Eggs & Livestock', verify:false, price:0 },
+  { id:54, name:'Mayai ya kienyeji (trei)',         qty:3,   cat:'Eggs & Livestock', verify:false, price:22000 },
   { id:55, name:'Mayai kisasa',                     qty:3,   cat:'Eggs & Livestock', verify:false, price:0 },
   { id:56, name:'Water bottle',                     qty:4,   cat:'Household & Kitchen', verify:true,  price:0 },
   { id:57, name:'Chupa za watoto',                  qty:4,   cat:'Household & Kitchen', verify:false, price:0 },
@@ -792,6 +792,14 @@ function loadState() {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed.items) && parsed.items.length > 0) {
         state.items = parsed.items;
+        // Backfill default prices/names from EXCEL_SEED when item price is still 0
+        EXCEL_SEED.forEach(seed => {
+          const existing = state.items.find(x => x.id === seed.id);
+          if (existing && (!existing.price || existing.price === 0) && seed.price > 0) {
+            existing.price = seed.price;
+            existing.name = seed.name;
+          }
+        });
         state.checkouts = Array.isArray(parsed.checkouts) ? parsed.checkouts : [];
         state.cart = Array.isArray(parsed.cart) ? parsed.cart : [];
         return;
