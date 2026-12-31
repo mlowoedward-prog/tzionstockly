@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock & Checkout Dashboard — PDF Report Center</title>
+<style>
+  :root {
+    --navy: #0f172a;
+    --navy-soft: #1e293b;
+    --teal: #0f766e;
+    --teal-light: #ccfbf1;
+    --green: #16a34a;
+    --green-soft: #dcfce7;
+    --amber: #d97706;
+    --amber-soft: #fef3c7;
+    --yellow-row: #fffbeb;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --blue: #2563eb;
+    --blue-soft: #dbeafe;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+
+  /* Header */
+  .topbar {
+    background: linear-gradient(135deg, var(--navy) 0%, #1e3a5f 100%);
+    color: #fff;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, .18);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-logo {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: linear-gradient(135deg, #22c55e, #0f766e);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 800; color: #fff;
+    box-shadow: 0 2px 10px rgba(34, 197, 94, .35);
+  }
+  .brand h1 { font-size: 18px; font-weight: 700; letter-spacing: -.2px; }
+  .brand p { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+
+  .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  /* Tabs */
+  .nav-tabs {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    position: sticky;
+    top: 74px;
+    z-index: 50;
+  }
+  .tab-list { display: flex; gap: 4px; overflow-x: auto; }
+  .tab-btn {
+    padding: 13px 18px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+    transition: all .15s ease;
+  }
+  .tab-btn:hover { color: var(--navy); background: #f8fafc; }
+  .tab-btn.active { color: var(--teal); border-bottom-color: var(--teal); }
+  .badge-pill {
+    background: var(--teal-light); color: var(--teal);
+    font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 99px;
+  }
+  .badge-pill.cart-badge { background: var(--green); color: #fff; }
+
+  /* Main Container */
+  .container { max-width: 1440px; margin: 0 auto; padding: 20px 24px 48px; }
+  .hidden { display: none !important; }
+
+  /* Buttons */
+  button {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all .15s ease;
+  }
+  .btn-primary { background: var(--green); color: #fff; }
+  .btn-primary:hover { background: #15803d; }
+  .btn-teal { background: var(--teal); color: #fff; }
+  .btn-teal:hover { background: #115e59; }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-navy:hover { background: var(--navy-soft); }
+  .btn-outline { background: #fff; color: var(--navy); border: 1px solid #cbd5e1; }
+  .btn-outline:hover { background: #f8fafc; border-color: #94a3b8; }
+  .btn-ghost-light { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.22); }
+  .btn-ghost-light:hover { background: rgba(255,255,255,.22); }
+  .btn-danger { background: var(--red-soft); color: var(--red); }
+  .btn-danger:hover { background: #fecaca; }
+  .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 6px; }
+
+  /* KPI Cards */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.04);
+    position: relative;
+    overflow: hidden;
+  }
+  .kpi-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background: var(--teal);
+  }
+  .kpi-card.green::before { background: var(--green); }
+  .kpi-card.blue::before { background: var(--blue); }
+  .kpi-card.amber::before { background: var(--amber); }
+  .kpi-card.red::before { background: var(--red); }
+  .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); }
+  .kpi-value { font-size: 23px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; color: var(--navy); }
+  .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+
+  /* Panels */
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.04);
+  }
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .panel-header h2 { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .panel-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  input[type=text], input[type=number], select {
+    padding: 8px 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 13.5px;
+    background: #fff;
+    color: var(--text);
+    outline: none;
+  }
+  input:focus, select:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15, 118, 110, .12); }
+
+  /* Category Summary Bars */
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+    gap: 10px;
+  }
+  .cat-chip-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 13px;
+    background: #f8fafc;
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  .cat-chip-card:hover { border-color: var(--teal); background: #fff; transform: translateY(-1px); }
+  .cat-chip-card.active { border-color: var(--teal); background: #f0fdfa; box-shadow: 0 0 0 2px rgba(15, 118, 110, .15); }
+  .cat-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .cat-name { font-size: 13px; font-weight: 700; color: var(--navy); }
+  .cat-qty { font-size: 13px; font-weight: 800; color: var(--teal); font-variant-numeric: tabular-nums; }
+  .cat-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; display: flex; justify-content: space-between; }
+  .cat-bar-bg { height: 5px; background: #e2e8f0; border-radius: 99px; margin-top: 7px; overflow: hidden; }
+  .cat-bar-fill { height: 100%; background: linear-gradient(90deg, var(--teal), #22c55e); border-radius: 99px; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th {
+    text-align: left;
+    padding: 10px 8px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    color: var(--muted);
+    background: #f8fafc;
+    border-bottom: 2px solid var(--border);
+    white-space: nowrap;
+  }
+  td {
+    padding: 9px 8px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+  }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr:hover td { background: #f8fafc; }
+  tr.verify-row td { background: var(--yellow-row); }
+  tr.verify-row:hover td { background: #fef3c7; }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .tag.ok { background: var(--green-soft); color: #15803d; }
+  .tag.low { background: var(--amber-soft); color: #b45309; }
+  .tag.out { background: var(--red-soft); color: var(--red); }
+  .tag.verify { background: #fef08a; color: #854d0e; border: 1px solid #fde047; }
+  .tag.cat { background: #e2e8f0; color: #334155; font-weight: 600; }
+
+  .inline-price {
+    width: 96px;
+    padding: 4px 7px !important;
+    text-align: right;
+    font-size: 12.5px !important;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Checkout Split Layout */
+  .checkout-layout {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .pos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+    gap: 10px;
+    max-height: 68vh;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .pos-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    transition: all .15s ease;
+  }
+  .pos-item:hover { border-color: var(--teal); box-shadow: 0 3px 10px rgba(15, 23, 42, .06); }
+  .pos-item.verify-card { background: var(--yellow-row); border-color: #fde68a; }
+  .pos-item.out-card { opacity: .55; background: #f8fafc; }
+  .pos-item-title { font-size: 13.5px; font-weight: 700; color: var(--navy); }
+  .pos-item-meta { font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; margin-top: 2px; }
+  .pos-item-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding-top: 6px; border-top: 1px solid #f1f5f9; }
+  .pos-price { font-size: 13px; font-weight: 800; color: var(--teal); font-variant-numeric: tabular-nums; }
+
+  .cart-panel { position: sticky; top: 135px; }
+  .cart-list { max-height: 320px; overflow-y: auto; margin-bottom: 14px; }
+  .cart-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    gap: 8px;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .qty-stepper { display: inline-flex; align-items: center; gap: 4px; }
+  .qty-stepper button { padding: 3px 8px; font-size: 13px; background: #f1f5f9; color: var(--navy); border-radius: 6px; }
+  .qty-stepper button:hover { background: #e2e8f0; }
+  .qty-stepper span { min-width: 24px; text-align: center; font-weight: 700; font-size: 13px; }
+  .cart-summary {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .sum-line { display: flex; justify-content: space-between; font-size: 13px; padding: 3px 0; color: var(--muted); }
+  .sum-line.total { font-size: 17px; font-weight: 800; color: var(--navy); border-top: 2px solid var(--border); margin-top: 6px; padding-top: 8px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .form-field label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; }
+  .form-field input, .form-field select { width: 100%; }
+
+  /* Report Cards */
+  .report-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .report-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .report-card h3 { font-size: 15px; color: var(--navy); display: flex; align-items: center; gap: 8px; }
+  .report-card p { font-size: 12.5px; color: var(--muted); }
+
+  /* Modal */
+  .modal-bg {
+    display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, .5);
+    z-index: 120; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-bg.show { display: flex; }
+  .modal {
+    background: #fff; border-radius: 14px; width: 460px; max-width: 96vw;
+    max-height: 90vh; overflow-y: auto; padding: 22px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.25);
+  }
+  .modal h3 { font-size: 17px; margin-bottom: 4px; }
+  .modal .sub { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 20px; right: 20px; background: var(--navy); color: #fff;
+    padding: 11px 18px; border-radius: 10px; font-size: 13px; font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0,0,0,.22); z-index: 200;
+    opacity: 0; transform: translateY(12px); transition: all .25s ease; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  .empty { text-align: center; color: var(--muted); padding: 28px 12px; font-size: 13.5px; }
+
+  @media (max-width: 980px) {
+    .checkout-layout { grid-template-columns: 1fr; }
+    .cart-panel { position: static; }
+    .nav-tabs { top: 0; position: static; }
+    .topbar { position: static; }
+    .container { padding: 14px; }
+  }
+  @media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-logo">📦</div>
+    <div>
+      <h1>Stock & Checkout Dashboard</h1>
+      <p>Independent Web View · Source: <b>Stock_List.xlsx</b> (94 Items · Scan 10/06/2026)</p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn-ghost-light" onclick="openAddItemModal()">+ New Item</button>
+    <button class="btn-ghost-light" onclick="exportStockCSV()">📥 Export CSV</button>
+    <button class="btn-primary" onclick="printFullStockPDF()">📄 Print PDF Report</button>
+  </div>
+</header>
+
+<nav class="nav-tabs">
+  <div class="tab-list">
+    <button class="tab-btn active" data-tab="inventory" onclick="switchTab('inventory')">
+      📊 Stock Dashboard <span class="badge-pill" id="tabStockCount">94</span>
+    </button>
+    <button class="tab-btn" data-tab="checkout" onclick="switchTab('checkout')">
+      🛒 Checkout Desk <span class="badge-pill cart-badge" id="tabCartCount">0</span>
+    </button>
+    <button class="tab-btn" data-tab="reports" onclick="switchTab('reports')">
+      📄 PDF Reports & History <span class="badge-pill" id="tabHistoryCount">0</span>
+    </button>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;padding:6px 0;">
+    <span style="font-size:12px;color:#64748b;" id="saveStatus">💾 Auto-saved locally</span>
+    <button class="btn-outline btn-sm" onclick="resetToExcelSeed()">↺ Reset to Excel</button>
+  </div>
+</nav>
+
+<main class="container">
+  <!-- KPI ROW (Shared across views) -->
+  <section class="kpi-grid" id="kpiGrid"></section>
+
+  <!-- VIEW 1: STOCK DASHBOARD -->
+  <section id="view-inventory">
+    <div class="panel">
+      <div class="panel-header">
+        <h2>🗂️ Stock Summary by Category <span style="font-size:12px;font-weight:500;color:#64748b;">(All 94 items — click any category to filter)</span></h2>
+        <div class="panel-tools">
+          <button class="btn-outline btn-sm" onclick="printCategorySummaryPDF()">📄 Print Category PDF</button>
+        </div>
+      </div>
+      <div class="cat-grid" id="categoryGrid"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h2>📋 Live Inventory Table</h2>
+        <div class="panel-tools">
+          <input type="text" id="invSearch" placeholder="Search item name, # or category..." style="width:240px;" oninput="renderInventory()">
+          <select id="invCatFilter" onchange="renderInventory()">
+            <option value="all">All Categories</option>
+          </select>
+          <select id="invStatusFilter" onchange="renderInventory()">
+            <option value="all">All Statuses</option>
+            <option value="in">In Stock (&gt; 3)</option>
+            <option value="low">Low Stock (1–3)</option>
+            <option value="out">Out of Stock (0)</option>
+            <option value="verify">⚠️ Needs Verification (Yellow)</option>
+          </select>
+          <button class="btn-teal btn-sm" onclick="printFilteredStockPDF()">📄 Print Filtered PDF</button>
+        </div>
+      </div>
+      <div style="font-size:12px;color:#64748b;margin-bottom:10px;">
+        💡 Yellow rows match the highlighted rows in <b>Stock_List.xlsx</b> (handwriting unclear — verify against notebook). You can edit any item's <b>Unit Price (TZS)</b> directly in the table; prices save automatically for Checkout.
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Item Name</th>
+              <th>Category</th>
+              <th class="num">Opening</th>
+              <th class="num">Checked Out</th>
+              <th class="num">Remaining</th>
+              <th class="num">Unit Price (TZS)</th>
+              <th class="num">Stock Value (TZS)</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="inventoryTbody"></tbody>
+          <tfoot id="inventoryTfoot"></tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: CHECKOUT DESK -->
+  <section id="view-checkout" class="hidden">
+    <div class="checkout-layout">
+      <!-- Left: Item Selector -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2>🛍️ Select Items to Check Out</h2>
+          <div class="panel-tools">
+            <input type="text" id="posSearch" placeholder="Search item to check out..." style="width:220px;" oninput="renderPOS()">
+            <select id="posCatFilter" onchange="renderPOS()">
+              <option value="all">All Categories</option>
+            </select>
+          </div>
+        </div>
+        <div class="pos-grid" id="posGrid"></div>
+      </div>
+
+      <!-- Right: Checkout Cart -->
+      <div class="panel cart-panel">
+        <div class="panel-header" style="margin-bottom:10px;">
+          <h2>🧾 Checkout Cart</h2>
+          <button class="btn-danger btn-sm" onclick="clearCart()">Clear Cart</button>
+        </div>
+
+        <div class="cart-list" id="cartList"></div>
+
+        <div class="cart-summary" id="cartSummary"></div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="chkCustomer">Customer / Recipient</label>
+            <input type="text" id="chkCustomer" placeholder="Walk-in Customer">
+          </div>
+          <div class="form-field">
+            <label for="chkPayment">Payment / Type</label>
+            <select id="chkPayment">
+              <option value="Cash (TZS)">Cash (TZS)</option>
+              <option value="M-Pesa / Lipa Namba">M-Pesa / Lipa Namba</option>
+              <option value="Airtel Money">Airtel Money</option>
+              <option value="Tigo Pesa / Mixx">Tigo Pesa / Mixx</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+              <option value="Internal Issue / Transfer">Internal Stock Issue</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field" style="margin-bottom:14px;">
+          <label for="chkNote">Checkout Note (Optional)</label>
+          <input type="text" id="chkNote" placeholder="e.g. Counter checkout, wholesale order...">
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-primary" style="flex:1;justify-content:center;padding:12px;" onclick="completeCheckout(false)">
+            ✅ Complete Checkout
+          </button>
+          <button class="btn-navy" style="flex:1;justify-content:center;padding:12px;" onclick="completeCheckout(true)">
+            🖨️ Checkout &amp; Print PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: PDF REPORTS & CHECKOUT HISTORY -->
+  <section id="view-reports" class="hidden">
+    <div class="report-cards">
+      <div class="report-card">
+        <div>
+          <h3>📄 Complete Stock &amp; Checkout PDF</h3>
+          <p>Executive report containing KPI totals, all 11 categories, full 94-item stock ledger (Opening, Checked Out, Remaining, Unit Price, Value), and Checkout summary.</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-primary" onclick="printFullStockPDF()">🖨️ Generate PDF</button>
+          <button class="btn-outline" onclick="exportStockCSV()">⬇ CSV</button>
+        </div>
+      </div>
+
+      <div class="report-card">
+        <div>
+          <h3>🧾 Checkout &amp; Sales Ledger PDF</h3>
+          <p>Printable report of all checkout receipts with Receipt #, Date (dd/mm/yyyy), Customer, Payment Method, Itemized quantities, and Total TZS revenue.</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-teal" onclick="printCheckoutLedgerPDF()">🖨️ Generate PDF</button>
+          <button class="btn-outline" onclick="exportCheckoutsCSV()">⬇ CSV</button>
+        </div>
+      </div>
+
+      <div class="report-card">
+        <div>
+          <h3>⚠️ Low Stock &amp; Verification PDF</h3>
+          <p>Focused action sheet listing all Out-of-Stock / Low-Stock items (≤ 3 remaining) plus all 22 yellow-highlighted notebook verification rows.</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-navy" onclick="printActionSheetPDF()">🖨️ Generate PDF</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h2>🕒 Checkout History Log</h2>
+        <div class="panel-tools">
+          <input type="text" id="histDateFilter" placeholder="Filter dd/mm/yyyy" maxlength="10" style="width:140px;" oninput="autoFormatDDMMYYYY(this); renderReports();">
+          <input type="text" id="histSearch" placeholder="Search receipt, customer, item..." style="width:220px;" oninput="renderReports()">
+          <button class="btn-outline btn-sm" onclick="document.getElementById('histDateFilter').value='';document.getElementById('histSearch').value='';renderReports();">Clear</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Receipt #</th>
+              <th>Date &amp; Time</th>
+              <th>Customer</th>
+              <th>Payment</th>
+              <th>Items Checked Out</th>
+              <th class="num">Total Units</th>
+              <th class="num">Total Amount (TZS)</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="historyTbody"></tbody>
+          <tfoot id="historyTfoot"></tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- SHARED MODAL -->
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <h3 id="modalTitle">—</h3>
+    <div class="sub" id="modalSub"></div>
+    <div id="modalBody"></div>
+    <div class="modal-actions">
+      <button class="btn-outline" onclick="closeModal()">Cancel</button>
+      <button class="btn-primary" id="modalConfirmBtn" onclick="confirmModal()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================================
+   EXACT 94-ITEM SEED FROM Stock_List.xlsx (Transcribed Scan 10-06-2026)
+   - verify: true matches yellow-highlighted rows (#FFFFF2CC) in Stock_List.xlsx
+   - price: pre-filled only where explicitly written in item name (e.g. "38k", "Kuku 20")
+   ============================================================================ */
+const EXCEL_SEED = [
+  { id:1,  name:'Asali nyuki wadogo – chupa ndogo', qty:4,   cat:'Honey', verify:false, price:0 },
+  { id:2,  name:'Asali nyuki wadogo – chupa kubwa', qty:5,   cat:'Honey', verify:false, price:0 },
+  { id:3,  name:'Asali nyuki wakubwa',              qty:14,  cat:'Honey', verify:false, price:0 },
+  { id:4,  name:'Asali nyuki wakubwa / chupa ndogo',qty:7,   cat:'Honey', verify:false, price:0 },
+  { id:5,  name:'Unga mbegu za mungunya',           qty:20,  cat:'Unga Na Uji', verify:true,  price:0 },
+  { id:6,  name:'Unga mbegu za boga – kubwa',       qty:5,   cat:'Unga Na Uji', verify:false, price:0 },
+  { id:7,  name:'Unga mbegu za boga – ndogo',       qty:29,  cat:'Unga Na Uji', verify:false, price:0 },
+  { id:8,  name:'Ukwaju contena',                   qty:13,  cat:'Dried Foods, Herbs & Produce', verify:true,  price:0 },
+  { id:9,  name:'Unga wa karanga',                  qty:21,  cat:'Unga Na Uji', verify:false, price:0 },
+  { id:10, name:'Uji mtamu',                        qty:15,  cat:'Unga Na Uji', verify:false, price:0 },
+  { id:11, name:'Uji bora',                         qty:24,  cat:'Unga Na Uji', verify:false, price:0 },
+  { id:12, name:'Peanut za 38k sado',               qty:2,   cat:'Nuts, Seeds & Pulses', verify:false, price:38000 },
+  { id:13, name:'Peanut za 28k',                    qty:1,   cat:'Nuts, Seeds & Pulses', verify:false, price:28000 },
+  { id:14, name:'Peanut za 15k',                    qty:26,  cat:'Nuts, Seeds & Pulses', verify:false, price:15000 },
+  { id:15, name:'Peanut za 10k',                    qty:20,  cat:'Nuts, Seeds & Pulses', verify:false, price:10000 },
+  { id:16, name:'Peanut za 8k',                     qty:17,  cat:'Nuts, Seeds & Pulses', verify:false, price:8000 },
+  { id:17, name:'Mbegu za boga – kubwa',            qty:6,   cat:'Nuts, Seeds & Pulses', verify:false, price:0 },
+  { id:18, name:'Mbegu za boga – ndogo',            qty:1,   cat:'Nuts, Seeds & Pulses', verify:false, price:0 },
+  { id:19, name:'Maharage pakti',                   qty:3,   cat:'Nuts, Seeds & Pulses', verify:false, price:0 },
+  { id:20, name:'Karanga nyekundu pakti',           qty:22,  cat:'Nuts, Seeds & Pulses', verify:false, price:0 },
+  { id:21, name:'Mbilimbi – kubwa',                 qty:1,   cat:'Dried Foods, Herbs & Produce', verify:false, price:0 },
+  { id:22, name:'Mbilimbi – ndogo',                 qty:17,  cat:'Dried Foods, Herbs & Produce', verify:false, price:0 },
+  { id:23, name:'Dagaa contena',                    qty:21,  cat:'Dried Foods, Herbs & Produce', verify:false, price:0 },
+  { id:24, name:'Unga rika sado',                   qty:7,   cat:'Unga Na Uji', verify:false, price:0 },
+  { id:25, name:'Unga wa ubuyu',                    qty:22,  cat:'Unga Na Uji', verify:false, price:0 },
+  { id:26, name:'Ubuyu wa embe – kubwa',            qty:50,  cat:'Baobab (Ubuyu)', verify:false, price:0 },
+  { id:27, name:'Ubuyu wa embe – ndogo',            qty:5,   cat:'Baobab (Ubuyu)', verify:false, price:0 },
+  { id:28, name:'Ubuyu punje – kubwa',              qty:25,  cat:'Baobab (Ubuyu)', verify:false, price:0 },
+  { id:29, name:'Ubuyu punje – ndogo',              qty:40,  cat:'Baobab (Ubuyu)', verify:false, price:0 },
+  { id:30, name:'Maboga',                           qty:4,   cat:'Dried Foods, Herbs & Produce', verify:false, price:0 },
+  { id:31, name:'Boga lishe',                       qty:14,  cat:'Dried Foods, Herbs & Produce', verify:true,  price:0 },
+  { id:32, name:'Asali masega',                     qty:28,  cat:'Honey', verify:false, price:0 },
+  { id:33, name:'Rosella ya unga',                  qty:3,   cat:'Dried Foods, Herbs & Produce', verify:false, price:0 },
+  { id:34, name:'Mlenda contena',                   qty:7,   cat:'Dried Foods, Herbs & Produce', verify:false, price:0 },
+  { id:35, name:'Sansa contena',                    qty:18,  cat:'Dried Foods, Herbs & Produce', verify:false, price:0 },
+  { id:36, name:'Matembele pori – kubwa',           qty:12,  cat:'Dried Foods, Herbs & Produce', verify:false, price:0 },
+  { id:37, name:'Matembele pori – ndogo',           qty:5,   cat:'Dried Foods, Herbs & Produce', verify:false, price:0 },
+  { id:38, name:'Uyoga contena',                    qty:5,   cat:'Dried Foods, Herbs & Produce', verify:false, price:0 },
+  { id:39, name:'Mchaichai',                        qty:54,  cat:'Dried Foods, Herbs & Produce', verify:false, price:0 },
+  { id:40, name:'Unga wa boga',                     qty:5,   cat:'Unga Na Uji', verify:false, price:0 },
+  { id:41, name:'Unga wa ubuyu pakti',              qty:4,   cat:'Unga Na Uji', verify:false, price:0 },
+  { id:42, name:'Uji mtamu sado',                   qty:3,   cat:'Unga Na Uji', verify:false, price:0 },
+  { id:43, name:'Uji bora sado',                    qty:4,   cat:'Unga Na Uji', verify:false, price:0 },
+  { id:44, name:'Ubuyu punje sado',                 qty:4,   cat:'Baobab (Ubuyu)', verify:false, price:0 },
+  { id:45, name:'Unga mbegu za mungunya – kubwa',   qty:2,   cat:'Unga Na Uji', verify:false, price:0 },
+  { id:46, name:'Ufuta',                            qty:1,   cat:'Dried Foods, Herbs & Produce', verify:true,  price:0 },
+  { id:47, name:'Unga mbegu za ubuyu – kubwa',      qty:1,   cat:'Unga Na Uji', verify:false, price:0 },
+  { id:48, name:'Unga mbegu za ubuyu – ndogo',      qty:2,   cat:'Unga Na Uji', verify:false, price:0 },
+  { id:49, name:'Mafuta – dumu kubwa',              qty:3,   cat:'Cooking Oils', verify:true,  price:0 },
+  { id:50, name:'Mafuta – dumu 5L',                 qty:6,   cat:'Cooking Oils', verify:true,  price:0 },
+  { id:51, name:'Mafuta – dumu 3L',                 qty:2,   cat:'Cooking Oils', verify:true,  price:0 },
+  { id:52, name:'Mafuta – dumu 10L',                qty:1,   cat:'Cooking Oils', verify:true,  price:0 },
+  { id:53, name:'Mawese',                           qty:14,  cat:'Cooking Oils', verify:false, price:0 },
+  { id:54, name:'Mayai kienyeji',                   qty:3,   cat:'Eggs & Livestock', verify:false, price:0 },
+  { id:55, name:'Mayai kisasa',                     qty:3,   cat:'Eggs & Livestock', verify:false, price:0 },
+  { id:56, name:'Water bottle',                     qty:4,   cat:'Household & Kitchen', verify:true,  price:0 },
+  { id:57, name:'Chupa za watoto',                  qty:4,   cat:'Household & Kitchen', verify:false, price:0 },
+  { id:58, name:'Dawa mbu',                         qty:26,  cat:'Household & Kitchen', verify:false, price:0 },
+  { id:59, name:'Steel waya',                       qty:112, cat:'Household & Kitchen', verify:true,  price:0 },
+  { id:60, name:'Mafuta mbegu za mungunya',         qty:5,   cat:'Cooking Oils', verify:false, price:0 },
+  { id:61, name:'Vyungu',                           qty:5,   cat:'Household & Kitchen', verify:true,  price:0 },
+  { id:62, name:'Majiko ya nkaa',                   qty:3,   cat:'Household & Kitchen', verify:false, price:0 },
+  { id:63, name:'Vikapu',                           qty:6,   cat:'Household & Kitchen', verify:false, price:0 },
+  { id:64, name:'Miko',                             qty:7,   cat:'Household & Kitchen', verify:true,  price:0 },
+  { id:65, name:'Ungo',                             qty:1,   cat:'Household & Kitchen', verify:false, price:0 },
+  { id:66, name:'Unga dona mix',                    qty:13,  cat:'Unga Na Uji', verify:false, price:0 },
+  { id:67, name:'Sembe mix',                        qty:4,   cat:'Unga Na Uji', verify:false, price:0 },
+  { id:68, name:'Mtama mwekundu mix',               qty:14,  cat:'Unga Na Uji', verify:true,  price:0 },
+  { id:69, name:'Mtama mweupe',                     qty:6,   cat:'Unga Na Uji', verify:true,  price:0 },
+  { id:70, name:'Njano mix',                        qty:27,  cat:'Unga Na Uji', verify:true,  price:0 },
+  { id:71, name:'Mhogo',                            qty:1,   cat:'Unga Na Uji', verify:false, price:0 },
+  { id:72, name:'Njano mix 10kg',                   qty:3,   cat:'Unga Na Uji', verify:true,  price:0 },
+  { id:73, name:'Kuku 20',                          qty:9,   cat:'Eggs & Livestock', verify:false, price:20000 },
+  { id:74, name:'Bata 35',                          qty:10,  cat:'Eggs & Livestock', verify:false, price:35000 },
+  { id:75, name:'Bata 26',                          qty:7,   cat:'Eggs & Livestock', verify:false, price:26000 },
+  { id:76, name:'Sungura',                          qty:1,   cat:'Eggs & Livestock', verify:false, price:0 },
+  { id:77, name:'Viatu vya shule vya kike',         qty:2,   cat:'Shoes & Clothing', verify:false, price:0 },
+  { id:78, name:'Masai',                            qty:6,   cat:'Shoes & Clothing', verify:false, price:0 },
+  { id:79, name:'Vitana',                           qty:9,   cat:'Beauty & Personal Care', verify:true,  price:0 },
+  { id:80, name:'Hearbal tissue oil',               qty:46,  cat:'Beauty & Personal Care', verify:false, price:0 },
+  { id:81, name:'Cocoa Heaven tissue oil',          qty:4,   cat:'Beauty & Personal Care', verify:false, price:0 },
+  { id:82, name:'Chanuo',                           qty:20,  cat:'Beauty & Personal Care', verify:false, price:0 },
+  { id:83, name:'Wanja',                            qty:8,   cat:'Beauty & Personal Care', verify:false, price:0 },
+  { id:84, name:'Lipstick',                         qty:8,   cat:'Beauty & Personal Care', verify:false, price:0 },
+  { id:85, name:'Vioo',                             qty:5,   cat:'Beauty & Personal Care', verify:false, price:0 },
+  { id:86, name:'Magnolia tissue oil',              qty:2,   cat:'Beauty & Personal Care', verify:false, price:0 },
+  { id:87, name:'Vya kupakia makeup',               qty:6,   cat:'Beauty & Personal Care', verify:false, price:0 },
+  { id:88, name:'Kasia za kuogea',                  qty:17,  cat:'Beauty & Personal Care', verify:true,  price:0 },
+  { id:89, name:'Barakoa',                          qty:15,  cat:'Barakoa', verify:true,  price:0 },
+  { id:90, name:'Kuza steaming',                    qty:1,   cat:'Beauty & Personal Care', verify:true,  price:0 },
+  { id:91, name:'Chupi',                            qty:3,   cat:'Shoes & Clothing', verify:false, price:0 },
+  { id:92, name:'Shaver',                           qty:20,  cat:'Beauty & Personal Care', verify:true,  price:0 },
+  { id:93, name:'Vibanio',                          qty:9,   cat:'Beauty & Personal Care', verify:true,  price:0 },
+  { id:94, name:'Ndala',                            qty:1,   cat:'Shoes & Clothing', verify:false, price:0 }
+];
+
+const STORAGE_KEY = 'tzion_excel_checkout_dashboard_v1';
+
+let state = {
+  items: [],
+  checkouts: [],
+  cart: [] // [{ itemId, qty, unitPrice }]
+};
+
+let activeTab = 'inventory';
+let modalConfirmFn = null;
+
+/* ============================================================================
+   HELPERS (Tanzania dd/mm/yyyy & TZS Formatting)
+   ============================================================================ */
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+
+function fmtTZS(n) {
+  return 'TZS ' + Math.round(Number(n) || 0).toLocaleString('en-US');
+}
+
+function todayDDMMYYYY() {
+  const d = new Date();
+  return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+}
+
+function nowTime() {
+  return new Date().toTimeString().slice(0,5);
+}
+
+function autoFormatDDMMYYYY(input) {
+  let v = input.value.replace(/[^\d]/g, '').slice(0, 8);
+  if (v.length >= 5) input.value = v.slice(0,2) + '/' + v.slice(2,4) + '/' + v.slice(4);
+  else if (v.length >= 3) input.value = v.slice(0,2) + '/' + v.slice(2);
+  else input.value = v;
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+/* ============================================================================
+   PERSISTENCE
+   ============================================================================ */
+function buildInitialItems() {
+  return EXCEL_SEED.map(x => ({
+    id: x.id,
+    name: x.name,
+    cat: x.cat,
+    openingQty: x.qty,
+    checkedOutQty: 0,
+    remainingQty: x.qty,
+    price: x.price || 0,
+    verify: !!x.verify
+  }));
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed.items) && parsed.items.length > 0) {
+        state.items = parsed.items;
+        state.checkouts = Array.isArray(parsed.checkouts) ? parsed.checkouts : [];
+        state.cart = Array.isArray(parsed.cart) ? parsed.cart : [];
+        return;
+      }
+    }
+  } catch (e) {}
+  state = { items: buildInitialItems(), checkouts: [], cart: [] };
+  saveState();
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  const lbl = document.getElementById('saveStatus');
+  if (lbl) lbl.textContent = `💾 Saved at ${nowTime()}`;
+}
+
+function resetToExcelSeed() {
+  if (!confirm('Reset all quantities, prices, and checkout history back to the original 94 items from Stock_List.xlsx?')) return;
+  state = { items: buildInitialItems(), checkouts: [], cart: [] };
+  saveState();
+  populateCategorySelects();
+  renderAll();
+  showToast('Reset to original Stock_List.xlsx data (94 items).');
+}
+
+/* ============================================================================
+   NAVIGATION & FILTER SYNC
+   ============================================================================ */
+function switchTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.getElementById('view-inventory').classList.toggle('hidden', tab !== 'inventory');
+  document.getElementById('view-checkout').classList.toggle('hidden', tab !== 'checkout');
+  document.getElementById('view-reports').classList.toggle('hidden', tab !== 'reports');
+  renderAll();
+}
+
+function getAllCategories() {
+  return Array.from(new Set(state.items.map(i => i.cat))).sort((a, b) => a.localeCompare(b));
+}
+
+function populateCategorySelects() {
+  const cats = getAllCategories();
+  ['invCatFilter', 'posCatFilter'].forEach(id => {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    const prev = sel.value || 'all';
+    sel.innerHTML = `<option value="all">All Categories (${cats.length})</option>` +
+      cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    sel.value = cats.includes(prev) ? prev : 'all';
+  });
+}
+
+/* ============================================================================
+   KPI & CATEGORY RENDER
+   ============================================================================ */
+function renderKPIs() {
+  const totalItems = state.items.length;
+  const totalRemaining = state.items.reduce((s, x) => s + Number(x.remainingQty || 0), 0);
+  const totalCheckedOut = state.items.reduce((s, x) => s + Number(x.checkedOutQty || 0), 0);
+  const totalRevenue = state.checkouts.reduce((s, c) => s + Number(c.totalAmount || 0), 0);
+  const totalStockVal = state.items.reduce((s, x) => s + (Number(x.remainingQty || 0) * Number(x.price || 0)), 0);
+  const lowCount = state.items.filter(x => x.remainingQty > 0 && x.remainingQty <= 3).length;
+  const outCount = state.items.filter(x => x.remainingQty <= 0).length;
+  const verifyCount = state.items.filter(x => x.verify).length;
+
+  document.getElementById('tabStockCount').textContent = totalItems;
+  document.getElementById('tabCartCount').textContent = state.cart.reduce((s, c) => s + c.qty, 0);
+  document.getElementById('tabHistoryCount').textContent = state.checkouts.length;
+
+  document.getElementById('kpiGrid').innerHTML = `
+    <div class="kpi-card">
+      <div class="kpi-label">Total Products</div>
+      <div class="kpi-value">${totalItems}</div>
+      <div class="kpi-sub">${getAllCategories().length} categories · ${totalRemaining.toLocaleString()} units left</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Checkout Revenue</div>
+      <div class="kpi-value">${fmtTZS(totalRevenue)}</div>
+      <div class="kpi-sub">${state.checkouts.length} checkout(s) · ${totalCheckedOut.toLocaleString()} units out</div>
+    </div>
+    <div class="kpi-card blue">
+      <div class="kpi-label">Priced Stock Value</div>
+      <div class="kpi-value">${fmtTZS(totalStockVal)}</div>
+      <div class="kpi-sub">${state.items.filter(x => x.price > 0).length} of ${totalItems} items priced</div>
+    </div>
+    <div class="kpi-card red">
+      <div class="kpi-label">Low / Out of Stock</div>
+      <div class="kpi-value">${lowCount + outCount}</div>
+      <div class="kpi-sub">${lowCount} low (≤ 3) · ${outCount} out of stock</div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-label">Verify Notebook Rows</div>
+      <div class="kpi-value">${verifyCount}</div>
+      <div class="kpi-sub">Yellow rows from Stock_List.xlsx</div>
+    </div>
+  `;
+}
+
+function getCategoryStats() {
+  const map = {};
+  state.items.forEach(item => {
+    if (!map[item.cat]) {
+      map[item.cat] = { cat: item.cat, items: 0, opening: 0, checkedOut: 0, remaining: 0, value: 0 };
+    }
+    map[item.cat].items += 1;
+    map[item.cat].opening += Number(item.openingQty || 0);
+    map[item.cat].checkedOut += Number(item.checkedOutQty || 0);
+    map[item.cat].remaining += Number(item.remainingQty || 0);
+    map[item.cat].value += Number(item.remainingQty || 0) * Number(item.price || 0);
+  });
+  return Object.values(map).sort((a, b) => b.remaining - a.remaining);
+}
+
+function selectCategoryChip(cat) {
+  const sel = document.getElementById('invCatFilter');
+  sel.value = (sel.value === cat) ? 'all' : cat;
+  renderInventory();
+}
+
+function renderCategories() {
+  const stats = getCategoryStats();
+  const maxQty = Math.max(1, ...stats.map(s => s.remaining));
+  const selectedCat = document.getElementById('invCatFilter').value;
+
+  document.getElementById('categoryGrid').innerHTML = stats.map(s => `
+    <div class="cat-chip-card ${selectedCat === s.cat ? 'active' : ''}" onclick="selectCategoryChip('${esc(s.cat)}')">
+      <div class="cat-top">
+        <span class="cat-name">${esc(s.cat)}</span>
+        <span class="cat-qty">${s.remaining.toLocaleString()}</span>
+      </div>
+      <div class="cat-meta">
+        <span>${s.items} item${s.items === 1 ? '' : 's'}</span>
+        <span>${s.checkedOut > 0 ? `Out: -${s.checkedOut}` : 'Units remaining'}</span>
+      </div>
+      <div class="cat-bar-bg">
+        <div class="cat-bar-fill" style="width:${Math.max(4, Math.round((s.remaining / maxQty) * 100))}%"></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ============================================================================
+   INVENTORY TABLE VIEW
+   ============================================================================ */
+function getFilteredInventory() {
+  const q = (document.getElementById('invSearch')?.value || '').trim().toLowerCase();
+  const cat = document.getElementById('invCatFilter')?.value || 'all';
+  const st = document.getElementById('invStatusFilter')?.value || 'all';
+
+  return state.items.filter(x => {
+    if (cat !== 'all' && x.cat !== cat) return false;
+    if (st === 'in' && x.remainingQty <= 3) return false;
+    if (st === 'low' && !(x.remainingQty > 0 && x.remainingQty <= 3)) return false;
+    if (st === 'out' && x.remainingQty > 0) return false;
+    if (st === 'verify' && !x.verify) return false;
+    if (q) {
+      const hay = `${x.id} ${x.name} ${x.cat}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function updateItemPrice(itemId, rawVal) {
+  const item = state.items.find(x => x.id === itemId);
+  if (!item) return;
+  item.price = Math.max(0, Number(rawVal) || 0);
+  // Also sync unit price in cart if already in cart
+  const cartRow = state.cart.find(c => c.itemId === itemId);
+  if (cartRow) cartRow.unitPrice = item.price;
+  saveState();
+  renderKPIs();
+  const valCell = document.getElementById(`val_${itemId}`);
+  if (valCell) valCell.textContent = item.price > 0 ? fmtTZS(item.remainingQty * item.price) : '—';
+}
+
+function toggleVerifyFlag(itemId) {
+  const item = state.items.find(x => x.id === itemId);
+  if (!item) return;
+  item.verify = !item.verify;
+  saveState();
+  renderAll();
+  showToast(item.verify ? `Marked "${item.name}" for notebook verification.` : `Verified "${item.name}" ✓`);
+}
+
+function renderInventory() {
+  renderCategories();
+  const rows = getFilteredInventory();
+  const tbody = document.getElementById('inventoryTbody');
+  const tfoot = document.getElementById('inventoryTfoot');
+
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="10" class="empty">No items match your filters.</td></tr>`;
+    tfoot.innerHTML = '';
+    return;
+  }
+
+  let sumOpen = 0, sumOut = 0, sumRem = 0, sumVal = 0;
+
+  tbody.innerHTML = rows.map(item => {
+    sumOpen += item.openingQty;
+    sumOut += item.checkedOutQty;
+    sumRem += item.remainingQty;
+    sumVal += item.remainingQty * (item.price || 0);
+
+    const statusTag = item.remainingQty <= 0
+      ? `<span class="tag out">Out of Stock</span>`
+      : (item.remainingQty <= 3 ? `<span class="tag low">Low Stock</span>` : `<span class="tag ok">In Stock</span>`);
+    const verifyTag = item.verify ? ` <span class="tag verify" title="Handwriting unclear in Excel — click ✓ to confirm" style="cursor:pointer;" onclick="toggleVerifyFlag(${item.id})">⚠️ Verify</span>` : '';
+
+    return `<tr class="${item.verify ? 'verify-row' : ''}">
+      <td class="num" style="color:#64748b;">${item.id}</td>
+      <td><b>${esc(item.name)}</b></td>
+      <td><span class="tag cat">${esc(item.cat)}</span></td>
+      <td class="num">${item.openingQty}</td>
+      <td class="num" style="color:${item.checkedOutQty > 0 ? '#dc2626' : '#94a3b8'};font-weight:${item.checkedOutQty > 0 ? 700 : 400};">${item.checkedOutQty > 0 ? '-' + item.checkedOutQty : '0'}</td>
+      <td class="num"><b>${item.remainingQty}</b></td>
+      <td class="num">
+        <input type="number" class="inline-price" min="0" step="500" value="${item.price || ''}" placeholder="0" onchange="updateItemPrice(${item.id}, this.value)">
+      </td>
+      <td class="num" id="val_${item.id}">${item.price > 0 ? fmtTZS(item.remainingQty * item.price) : '<span style="color:#94a3b8;">—</span>'}</td>
+      <td>${statusTag}${verifyTag}</td>
+      <td style="white-space:nowrap;">
+        <button class="btn-primary btn-sm" ${item.remainingQty <= 0 ? 'disabled style="opacity:.45;cursor:not-allowed;"' : ''} onclick="addToCart(${item.id}, true)">+ Checkout</button>
+        <button class="btn-outline btn-sm" onclick="openRestockModal(${item.id})">+ Restock</button>
+      </td>
+    </tr>`;
+  }).join('');
+
+  tfoot.innerHTML = `<tr style="font-weight:800;background:#f8fafc;border-top:2px solid #cbd5e1;">
+    <td colspan="3">TOTAL (${rows.length} item${rows.length === 1 ? '' : 's'} shown)</td>
+    <td class="num">${sumOpen.toLocaleString()}</td>
+    <td class="num" style="color:#dc2626;">${sumOut > 0 ? '-' + sumOut.toLocaleString() : '0'}</td>
+    <td class="num">${sumRem.toLocaleString()}</td>
+    <td class="num">—</td>
+    <td class="num">${fmtTZS(sumVal)}</td>
+    <td colspan="2"></td>
+  </tr>`;
+}
+
+/* ============================================================================
+   CHECKOUT DESK / CART
+   ============================================================================ */
+function addToCart(itemId, jumpHint = false) {
+  const item = state.items.find(x => x.id === itemId);
+  if (!item) return;
+  if (item.remainingQty <= 0) {
+    showToast(`"${item.name}" is out of stock.`);
+    return;
+  }
+  const existing = state.cart.find(c => c.itemId === itemId);
+  if (existing) {
+    if (existing.qty >= item.remainingQty) {
+      showToast(`Only ${item.remainingQty} in stock for "${item.name}".`);
+      return;
+    }
+    existing.qty += 1;
+  } else {
+    state.cart.push({ itemId: item.id, qty: 1, unitPrice: item.price || 0 });
+  }
+  saveState();
+  renderKPIs();
+  if (activeTab === 'checkout') renderCart();
+  showToast(`Added "${item.name}" to Checkout Cart${jumpHint ? ' (open Checkout Desk tab)' : ''}.`);
+}
+
+function updateCartQty(itemId, delta) {
+  const entry = state.cart.find(c => c.itemId === itemId);
+  const item = state.items.find(x => x.id === itemId);
+  if (!entry || !item) return;
+  const next = entry.qty + delta;
+  if (next <= 0) {
+    state.cart = state.cart.filter(c => c.itemId !== itemId);
+  } else if (next > item.remainingQty) {
+    showToast(`Maximum available stock is ${item.remainingQty}.`);
+    return;
+  } else {
+    entry.qty = next;
+  }
+  saveState();
+  renderKPIs();
+  renderCart();
+}
+
+function updateCartPrice(itemId, val) {
+  const entry = state.cart.find(c => c.itemId === itemId);
+  const item = state.items.find(x => x.id === itemId);
+  const price = Math.max(0, Number(val) || 0);
+  if (entry) entry.unitPrice = price;
+  if (item) item.price = price; // remember price on product
+  saveState();
+  renderKPIs();
+  renderCart();
+}
+
+function clearCart() {
+  state.cart = [];
+  saveState();
+  renderKPIs();
+  renderCart();
+}
+
+function renderPOS() {
+  const q = (document.getElementById('posSearch')?.value || '').trim().toLowerCase();
+  const cat = document.getElementById('posCatFilter')?.value || 'all';
+  const filtered = state.items.filter(x => {
+    if (cat !== 'all' && x.cat !== cat) return false;
+    if (q && !`${x.id} ${x.name} ${x.cat}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  const grid = document.getElementById('posGrid');
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1;">No items found.</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(item => {
+    const inCart = state.cart.find(c => c.itemId === item.id);
+    const out = item.remainingQty <= 0;
+    return `<div class="pos-item ${item.verify ? 'verify-card' : ''} ${out ? 'out-card' : ''}">
+      <div>
+        <div class="pos-item-title">#${item.id} · ${esc(item.name)}</div>
+        <div class="pos-item-meta">
+          <span>${esc(item.cat)}</span>
+          <span style="font-weight:700;color:${out ? '#dc2626' : (item.remainingQty <= 3 ? '#d97706' : '#15803d')};">Stock: ${item.remainingQty}</span>
+        </div>
+      </div>
+      <div class="pos-item-foot">
+        <span class="pos-price">${item.price > 0 ? fmtTZS(item.price) : '<span style="color:#94a3b8;font-weight:500;">Set price in cart</span>'}</span>
+        <button class="btn-primary btn-sm" ${out ? 'disabled' : ''} onclick="addToCart(${item.id}, false)">
+          ${inCart ? `+ Add (${inCart.qty})` : '+ Add'}
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+
+  renderCart();
+}
+
+function renderCart() {
+  const list = document.getElementById('cartList');
+  const sum = document.getElementById('cartSummary');
+
+  if (!state.cart.length) {
+    list.innerHTML = `<div class="empty">Your checkout cart is empty.<br>Click <b>+ Add</b> on any item to start a checkout.</div>`;
+    sum.innerHTML = `
+      <div class="sum-line"><span>Items / Units</span><span>0 items · 0 units</span></div>
+      <div class="sum-line total"><span>Total Payable</span><span>TZS 0</span></div>`;
+    return;
+  }
+
+  let totalUnits = 0, totalAmount = 0;
+  list.innerHTML = state.cart.map(c => {
+    const item = state.items.find(x => x.id === c.itemId);
+    if (!item) return '';
+    const lineTotal = c.qty * (c.unitPrice || 0);
+    totalUnits += c.qty;
+    totalAmount += lineTotal;
+    return `<div class="cart-row">
+      <div>
+        <div style="font-size:13px;font-weight:700;">${esc(item.name)}</div>
+        <div style="font-size:11px;color:#64748b;">Avail: ${item.remainingQty} · ${esc(item.cat)}</div>
+      </div>
+      <div class="qty-stepper">
+        <button onclick="updateCartQty(${item.id}, -1)">−</button>
+        <span>${c.qty}</span>
+        <button onclick="updateCartQty(${item.id}, 1)">+</button>
+      </div>
+      <input type="number" class="inline-price" style="width:86px;" min="0" step="500" value="${c.unitPrice || ''}" placeholder="TZS" onchange="updateCartPrice(${item.id}, this.value)" title="Unit Price (TZS)">
+      <div style="text-align:right;font-weight:700;font-size:12.5px;min-width:80px;font-variant-numeric:tabular-nums;">${fmtTZS(lineTotal)}</div>
+    </div>`;
+  }).join('');
+
+  sum.innerHTML = `
+    <div class="sum-line"><span>Line Items</span><span>${state.cart.length} item(s)</span></div>
+    <div class="sum-line"><span>Total Units Checked Out</span><span><b>${totalUnits}</b></span></div>
+    <div class="sum-line total"><span>Grand Total</span><span style="color:#15803d;">${fmtTZS(totalAmount)}</span></div>`;
+}
+
+function completeCheckout(printAfter) {
+  if (!state.cart.length) {
+    alert('Add at least one item to the checkout cart first.');
+    return;
+  }
+
+  // Validate stock
+  for (const c of state.cart) {
+    const item = state.items.find(x => x.id === c.itemId);
+    if (!item || c.qty > item.remainingQty) {
+      alert(`Insufficient stock for "${item ? item.name : 'item'}".`);
+      return;
+    }
+  }
+
+  const customer = document.getElementById('chkCustomer').value.trim() || 'Walk-in Customer';
+  const payment = document.getElementById('chkPayment').value || 'Cash (TZS)';
+  const note = document.getElementById('chkNote').value.trim();
+
+  const seq = String(state.checkouts.length + 1).padStart(3, '0');
+  const receiptNo = `CHK-${todayDDMMYYYY().replace(/\//g,'')}-${seq}`;
+
+  const lines = [];
+  let totalUnits = 0, totalAmount = 0;
+
+  state.cart.forEach(c => {
+    const item = state.items.find(x => x.id === c.itemId);
+    item.remainingQty -= c.qty;
+    item.checkedOutQty += c.qty;
+    if (c.unitPrice > 0) item.price = c.unitPrice;
+    const lineTotal = c.qty * (c.unitPrice || 0);
+    totalUnits += c.qty;
+    totalAmount += lineTotal;
+    lines.push({
+      itemId: item.id,
+      name: item.name,
+      cat: item.cat,
+      qty: c.qty,
+      unitPrice: c.unitPrice || 0,
+      lineTotal
+    });
+  });
+
+  const record = {
+    receiptNo,
+    date: todayDDMMYYYY(),
+    time: nowTime(),
+    customer,
+    payment,
+    note,
+    lines,
+    totalUnits,
+    totalAmount
+  };
+
+  state.checkouts.unshift(record);
+  state.cart = [];
+  document.getElementById('chkCustomer').value = '';
+  document.getElementById('chkNote').value = '';
+
+  saveState();
+  renderAll();
+  showToast(`Checkout ${receiptNo} completed (${totalUnits} units · ${fmtTZS(totalAmount)})!`);
+
+  if (printAfter) {
+    printSingleReceiptPDF(receiptNo);
+  }
+}
+
+/* ============================================================================
+   REPORTS & HISTORY VIEW
+   ============================================================================ */
+function renderReports() {
+  const dateQ = (document.getElementById('histDateFilter')?.value || '').trim();
+  const textQ = (document.getElementById('histSearch')?.value || '').trim().toLowerCase();
+
+  const rows = state.checkouts.filter(c => {
+    if (dateQ && !c.date.includes(dateQ)) return false;
+    if (textQ) {
+      const itemsStr = c.lines.map(l => l.name).join(' ');
+      const hay = `${c.receiptNo} ${c.customer} ${c.payment} ${c.note} ${itemsStr}`.toLowerCase();
+      if (!hay.includes(textQ)) return false;
+    }
+    return true;
+  });
+
+  const tbody = document.getElementById('historyTbody');
+  const tfoot = document.getElementById('historyTfoot');
+
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="8" class="empty">No checkouts recorded yet. Complete a checkout in the <b>Checkout Desk</b> tab to see receipts here.</td></tr>`;
+    tfoot.innerHTML = '';
+    return;
+  }
+
+  let sumUnits = 0, sumRev = 0;
+  tbody.innerHTML = rows.map(c => {
+    sumUnits += c.totalUnits;
+    sumRev += c.totalAmount;
+    const summaryItems = c.lines.map(l => `${esc(l.name)} (×${l.qty})`).join(', ');
+    return `<tr>
+      <td><b>${esc(c.receiptNo)}</b></td>
+      <td><b>${esc(c.date)}</b> <span style="color:#64748b;font-size:12px;">${esc(c.time)}</span></td>
+      <td>${esc(c.customer)}</td>
+      <td><span class="tag ok">${esc(c.payment)}</span></td>
+      <td style="max-width:320px;">${summaryItems}${c.note ? `<div style="font-size:11px;color:#64748b;">Note: ${esc(c.note)}</div>` : ''}</td>
+      <td class="num"><b>${c.totalUnits}</b></td>
+      <td class="num"><b>${fmtTZS(c.totalAmount)}</b></td>
+      <td style="white-space:nowrap;">
+        <button class="btn-navy btn-sm" onclick="printSingleReceiptPDF('${esc(c.receiptNo)}')">🖨️ PDF Receipt</button>
+      </td>
+    </tr>`;
+  }).join('');
+
+  tfoot.innerHTML = `<tr style="font-weight:800;background:#f8fafc;border-top:2px solid #cbd5e1;">
+    <td colspan="5">GRAND TOTAL (${rows.length} checkout${rows.length === 1 ? '' : 's'})</td>
+    <td class="num">${sumUnits.toLocaleString()}</td>
+    <td class="num" style="color:#15803d;">${fmtTZS(sumRev)}</td>
+    <td></td>
+  </tr>`;
+}
+
+/* ============================================================================
+   MODALS: ADD ITEM & RESTOCK
+   ============================================================================ */
+function openModal(title, sub, bodyHtml, onConfirm) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalSub').textContent = sub;
+  document.getElementById('modalBody').innerHTML = bodyHtml;
+  modalConfirmFn = onConfirm;
+  document.getElementById('modalBg').classList.add('show');
+}
+function closeModal() {
+  document.getElementById('modalBg').classList.remove('show');
+  modalConfirmFn = null;
+}
+function confirmModal() {
+  if (modalConfirmFn) modalConfirmFn();
+}
+
+function openRestockModal(itemId) {
+  const item = state.items.find(x => x.id === itemId);
+  if (!item) return;
+  openModal(
+    `Restock — ${item.name}`,
+    `Current remaining: ${item.remainingQty} · Category: ${item.cat}`,
+    `<div class="form-field"><label>Quantity to Add</label><input type="number" id="mRestockQty" min="1" value="10"></div>`,
+    () => {
+      const add = Math.abs(parseInt(document.getElementById('mRestockQty').value, 10)) || 0;
+      if (add < 1) return alert('Enter a valid quantity.');
+      item.openingQty += add;
+      item.remainingQty += add;
+      saveState();
+      closeModal();
+      renderAll();
+      showToast(`Restocked +${add} of "${item.name}".`);
+    }
+  );
+}
+
+function openAddItemModal() {
+  const catOpts = getAllCategories().map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  openModal(
+    'Add New Stock Item',
+    'Adds a new product to the dashboard and checkout catalog.',
+    `<div class="form-field" style="margin-bottom:10px;"><label>Item Name</label><input type="text" id="mNewName" placeholder="e.g. Asali ya nyuki 1L"></div>
+     <div class="form-field" style="margin-bottom:10px;"><label>Category</label><select id="mNewCat">${catOpts}</select></div>
+     <div class="form-grid">
+       <div class="form-field"><label>Opening Quantity</label><input type="number" id="mNewQty" min="0" value="10"></div>
+       <div class="form-field"><label>Unit Price (TZS)</label><input type="number" id="mNewPrice" min="0" step="500" value="0"></div>
+     </div>`,
+    () => {
+      const name = document.getElementById('mNewName').value.trim();
+      const cat = document.getElementById('mNewCat').value;
+      const qty = Math.max(0, parseInt(document.getElementById('mNewQty').value, 10) || 0);
+      const price = Math.max(0, Number(document.getElementById('mNewPrice').value) || 0);
+      if (!name) return alert('Please enter an item name.');
+      const nextId = state.items.reduce((m, x) => Math.max(m, x.id), 0) + 1;
+      state.items.push({ id: nextId, name, cat, openingQty: qty, checkedOutQty: 0, remainingQty: qty, price, verify: false });
+      saveState();
+      closeModal();
+      populateCategorySelects();
+      renderAll();
+      showToast(`Added "${name}" (#${nextId}).`);
+    }
+  );
+}
+
+/* ============================================================================
+   PDF REPORT ENGINE (Clean A4 Print / Save as PDF)
+   ============================================================================ */
+function openPDFWindow(docTitle, bodyHtml) {
+  const w = window.open('', '_blank', 'width=980,height=780');
+  if (!w) {
+    alert('Pop-up blocked! Please allow pop-ups in your browser so the printable PDF report can open.');
+    return;
+  }
+  w.document.write(`<!DOCTYPE html>
+  <html lang="en"><head><meta charset="UTF-8"><title>${esc(docTitle)}</title>
+  <style>
+    @page { size: A4; margin: 13mm; }
+    * { box-sizing: border-box; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; color: #0f172a; font-size: 11.5px; line-height: 1.4; margin: 0; padding: 18px; }
+    .pdf-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2.5px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px; }
+    .pdf-head h1 { font-size: 18px; margin: 0 0 3px; color: #0f172a; }
+    .pdf-head .sub { font-size: 11px; color: #475569; }
+    .pdf-meta { text-align: right; font-size: 11px; color: #334155; }
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+    .kpi { border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; background: #f8fafc; }
+    .kpi .l { font-size: 9.5px; text-transform: uppercase; color: #64748b; font-weight: 700; }
+    .kpi .v { font-size: 15px; font-weight: 800; color: #0f172a; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    h2 { font-size: 13px; margin: 16px 0 6px; color: #0f766e; border-bottom: 1px solid #e2e8f0; padding-bottom: 3px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+    thead { display: table-header-group; }
+    tr { page-break-inside: avoid; }
+    th { background: #1e3a5f; color: #fff; text-align: left; padding: 6px 7px; font-size: 10px; text-transform: uppercase; letter-spacing: .3px; }
+    td { padding: 5px 7px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+    th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    tr.verify td { background: #fffbeb; }
+    tfoot tr td { font-weight: 800; background: #f1f5f9; border-top: 2px solid #0f172a; }
+    .badge { display: inline-block; padding: 1px 6px; border-radius: 99px; font-size: 9.5px; font-weight: 700; }
+    .badge.ok { background: #dcfce7; color: #15803d; }
+    .badge.low { background: #fef3c7; color: #b45309; }
+    .badge.out { background: #fee2e2; color: #dc2626; }
+    .badge.ver { background: #fef08a; color: #854d0e; }
+    .print-bar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 14px; }
+    .print-bar button { padding: 8px 16px; border-radius: 6px; border: none; font-weight: 700; cursor: pointer; font-size: 12.5px; }
+    .btn-p { background: #16a34a; color: #fff; }
+    .btn-c { background: #e2e8f0; color: #0f172a; }
+    .foot { margin-top: 18px; padding-top: 8px; border-top: 1px dashed #94a3b8; display: flex; justify-content: space-between; font-size: 10px; color: #64748b; }
+    @media print { .print-bar { display: none; } body { padding: 0; } }
+  </style></head><body>
+    <div class="print-bar">
+      <button class="btn-c" onclick="window.close()">Close</button>
+      <button class="btn-p" onclick="window.print()">🖨️ Print / Save as PDF</button>
+    </div>
+    ${bodyHtml}
+    <div class="foot">
+      <span>Source: Stock_List.xlsx · Independent Stock &amp; Checkout Dashboard</span>
+      <span>Generated on ${todayDDMMYYYY()} at ${nowTime()}</span>
+    </div>
+    <script>window.onload = () => setTimeout(() => window.print(), 250);<\/script>
+  </body></html>`);
+  w.document.close();
+}
+
+function printFullStockPDF() {
+  const catStats = getCategoryStats();
+  const totalOpen = state.items.reduce((s, x) => s + x.openingQty, 0);
+  const totalOut = state.items.reduce((s, x) => s + x.checkedOutQty, 0);
+  const totalRem = state.items.reduce((s, x) => s + x.remainingQty, 0);
+  const totalVal = state.items.reduce((s, x) => s + (x.remainingQty * (x.price || 0)), 0);
+  const totalRev = state.checkouts.reduce((s, c) => s + c.totalAmount, 0);
+
+  const catTable = `
+    <h2>1. Stock Summary by Category (${catStats.length} Categories)</h2>
+    <table>
+      <thead><tr><th>Category</th><th class="num">Items</th><th class="num">Opening Qty</th><th class="num">Checked Out</th><th class="num">Remaining Qty</th><th class="num">Stock Value (TZS)</th></tr></thead>
+      <tbody>
+        ${catStats.map(c => `<tr>
+          <td><b>${esc(c.cat)}</b></td>
+          <td class="num">${c.items}</td>
+          <td class="num">${c.opening.toLocaleString()}</td>
+          <td class="num">${c.checkedOut.toLocaleString()}</td>
+          <td class="num"><b>${c.remaining.toLocaleString()}</b></td>
+          <td class="num">${c.value > 0 ? fmtTZS(c.value) : '—'}</td>
+        </tr>`).join('')}
+      </tbody>
+      <tfoot><tr>
+        <td>GRAND TOTAL</td>
+        <td class="num">${state.items.length}</td>
+        <td class="num">${totalOpen.toLocaleString()}</td>
+        <td class="num">${totalOut.toLocaleString()}</td>
+        <td class="num">${totalRem.toLocaleString()}</td>
+        <td class="num">${fmtTZS(totalVal)}</td>
+      </tr></tfoot>
+    </table>`;
+
+  const stockTable = `
+    <h2>2. Full Inventory Ledger (${state.items.length} Items — Yellow = Verify Notebook)</h2>
+    <table>
+      <thead><tr><th class="num">#</th><th>Item Name</th><th>Category</th><th class="num">Opening</th><th class="num">Out</th><th class="num">Remaining</th><th class="num">Unit Price</th><th class="num">Value (TZS)</th><th>Note</th></tr></thead>
+      <tbody>
+        ${state.items.map(x => `<tr class="${x.verify ? 'verify' : ''}">
+          <td class="num">${x.id}</td>
+          <td><b>${esc(x.name)}</b></td>
+          <td>${esc(x.cat)}</td>
+          <td class="num">${x.openingQty}</td>
+          <td class="num">${x.checkedOutQty}</td>
+          <td class="num"><b>${x.remainingQty}</b></td>
+          <td class="num">${x.price > 0 ? fmtTZS(x.price) : '—'}</td>
+          <td class="num">${x.price > 0 ? fmtTZS(x.remainingQty * x.price) : '—'}</td>
+          <td>${x.verify ? '<span class="badge ver">Verify</span>' : (x.remainingQty <= 0 ? '<span class="badge out">Out</span>' : (x.remainingQty <= 3 ? '<span class="badge low">Low</span>' : '<span class="badge ok">OK</span>'))}</td>
+        </tr>`).join('')}
+      </tbody>
+      <tfoot><tr>
+        <td colspan="3">TOTAL (${state.items.length} Items)</td>
+        <td class="num">${totalOpen.toLocaleString()}</td>
+        <td class="num">${totalOut.toLocaleString()}</td>
+        <td class="num">${totalRem.toLocaleString()}</td>
+        <td class="num">—</td>
+        <td class="num">${fmtTZS(totalVal)}</td>
+        <td></td>
+      </tr></tfoot>
+    </table>`;
+
+  const html = `
+    <div class="pdf-head">
+      <div>
+        <h1>Complete Stock &amp; Checkout Report</h1>
+        <div class="sub">Based on Stock_List.xlsx (Transcribed 10/06/2026) · All Categories Reconciled</div>
+      </div>
+      <div class="pdf-meta">
+        <div>Date: <b>${todayDDMMYYYY()} ${nowTime()}</b></div>
+        <div>Total Checkouts: <b>${state.checkouts.length}</b></div>
+      </div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="l">Total Items</div><div class="v">${state.items.length}</div></div>
+      <div class="kpi"><div class="l">Remaining Units</div><div class="v">${totalRem.toLocaleString()}</div></div>
+      <div class="kpi"><div class="l">Checked Out Units</div><div class="v">${totalOut.toLocaleString()}</div></div>
+      <div class="kpi"><div class="l">Checkout Revenue</div><div class="v">${fmtTZS(totalRev)}</div></div>
+    </div>
+    ${catTable}
+    ${stockTable}`;
+
+  openPDFWindow(`Stock_Checkout_Report_${todayDDMMYYYY().replace(/\//g,'-')}`, html);
+}
+
+function printFilteredStockPDF() {
+  const rows = getFilteredInventory();
+  const cat = document.getElementById('invCatFilter').value;
+  const st = document.getElementById('invStatusFilter').value;
+  let sumOpen = 0, sumOut = 0, sumRem = 0, sumVal = 0;
+  rows.forEach(x => { sumOpen += x.openingQty; sumOut += x.checkedOutQty; sumRem += x.remainingQty; sumVal += x.remainingQty * (x.price || 0); });
+
+  const html = `
+    <div class="pdf-head">
+      <div>
+        <h1>Filtered Stock Report</h1>
+        <div class="sub">Category: <b>${esc(cat)}</b> · Status: <b>${esc(st)}</b> · Items: <b>${rows.length}</b></div>
+      </div>
+      <div class="pdf-meta">Date: <b>${todayDDMMYYYY()} ${nowTime()}</b></div>
+    </div>
+    <table>
+      <thead><tr><th class="num">#</th><th>Item Name</th><th>Category</th><th class="num">Opening</th><th class="num">Out</th><th class="num">Remaining</th><th class="num">Unit Price</th><th class="num">Value (TZS)</th></tr></thead>
+      <tbody>
+        ${rows.map(x => `<tr class="${x.verify ? 'verify' : ''}">
+          <td class="num">${x.id}</td>
+          <td><b>${esc(x.name)}</b></td>
+          <td>${esc(x.cat)}</td>
+          <td class="num">${x.openingQty}</td>
+          <td class="num">${x.checkedOutQty}</td>
+          <td class="num"><b>${x.remainingQty}</b></td>
+          <td class="num">${x.price > 0 ? fmtTZS(x.price) : '—'}</td>
+          <td class="num">${x.price > 0 ? fmtTZS(x.remainingQty * x.price) : '—'}</td>
+        </tr>`).join('')}
+      </tbody>
+      <tfoot><tr>
+        <td colspan="3">TOTAL (${rows.length} Items)</td>
+        <td class="num">${sumOpen.toLocaleString()}</td>
+        <td class="num">${sumOut.toLocaleString()}</td>
+        <td class="num">${sumRem.toLocaleString()}</td>
+        <td class="num">—</td>
+        <td class="num">${fmtTZS(sumVal)}</td>
+      </tr></tfoot>
+    </table>`;
+  openPDFWindow(`Filtered_Stock_Report_${todayDDMMYYYY().replace(/\//g,'-')}`, html);
+}
+
+function printCategorySummaryPDF() {
+  const catStats = getCategoryStats();
+  const totalOpen = state.items.reduce((s, x) => s + x.openingQty, 0);
+  const totalOut = state.items.reduce((s, x) => s + x.checkedOutQty, 0);
+  const totalRem = state.items.reduce((s, x) => s + x.remainingQty, 0);
+  const totalVal = state.items.reduce((s, x) => s + (x.remainingQty * (x.price || 0)), 0);
+
+  const html = `
+    <div class="pdf-head">
+      <div>
+        <h1>Stock Summary by Category</h1>
+        <div class="sub">Reconciled summary of all ${state.items.length} items across ${catStats.length} categories</div>
+      </div>
+      <div class="pdf-meta">Date: <b>${todayDDMMYYYY()} ${nowTime()}</b></div>
+    </div>
+    <table>
+      <thead><tr><th>Category</th><th class="num">Items</th><th class="num">Opening Qty</th><th class="num">Checked Out</th><th class="num">Remaining Qty</th><th class="num">Priced Stock Value (TZS)</th></tr></thead>
+      <tbody>
+        ${catStats.map(c => `<tr>
+          <td><b>${esc(c.cat)}</b></td>
+          <td class="num">${c.items}</td>
+          <td class="num">${c.opening.toLocaleString()}</td>
+          <td class="num">${c.checkedOut.toLocaleString()}</td>
+          <td class="num"><b>${c.remaining.toLocaleString()}</b></td>
+          <td class="num">${c.value > 0 ? fmtTZS(c.value) : '—'}</td>
+        </tr>`).join('')}
+      </tbody>
+      <tfoot><tr>
+        <td>GRAND TOTAL</td>
+        <td class="num">${state.items.length}</td>
+        <td class="num">${totalOpen.toLocaleString()}</td>
+        <td class="num">${totalOut.toLocaleString()}</td>
+        <td class="num">${totalRem.toLocaleString()}</td>
+        <td class="num">${fmtTZS(totalVal)}</td>
+      </tr></tfoot>
+    </table>`;
+  openPDFWindow(`Category_Summary_${todayDDMMYYYY().replace(/\//g,'-')}`, html);
+}
+
+function printCheckoutLedgerPDF() {
+  const rows = state.checkouts;
+  const totalUnits = rows.reduce((s, c) => s + c.totalUnits, 0);
+  const totalRev = rows.reduce((s, c) => s + c.totalAmount, 0);
+
+  const html = `
+    <div class="pdf-head">
+      <div>
+        <h1>Checkout &amp; Sales Report</h1>
+        <div class="sub">Detailed Checkout Ledger · Currency: TZS</div>
+      </div>
+      <div class="pdf-meta">Date: <b>${todayDDMMYYYY()} ${nowTime()}</b></div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="l">Total Checkouts</div><div class="v">${rows.length}</div></div>
+      <div class="kpi"><div class="l">Total Units Out</div><div class="v">${totalUnits.toLocaleString()}</div></div>
+      <div class="kpi"><div class="l">Total Revenue</div><div class="v">${fmtTZS(totalRev)}</div></div>
+      <div class="kpi"><div class="l">Avg Checkout</div><div class="v">${rows.length ? fmtTZS(totalRev / rows.length) : 'TZS 0'}</div></div>
+    </div>
+    <table>
+      <thead><tr><th>Receipt #</th><th>Date &amp; Time</th><th>Customer</th><th>Payment</th><th>Items Checked Out</th><th class="num">Units</th><th class="num">Total (TZS)</th></tr></thead>
+      <tbody>
+        ${rows.length ? rows.map(c => `<tr>
+          <td><b>${esc(c.receiptNo)}</b></td>
+          <td>${esc(c.date)} ${esc(c.time)}</td>
+          <td>${esc(c.customer)}</td>
+          <td>${esc(c.payment)}</td>
+          <td>${c.lines.map(l => `${esc(l.name)} (×${l.qty})`).join(', ')}</td>
+          <td class="num">${c.totalUnits}</td>
+          <td class="num"><b>${fmtTZS(c.totalAmount)}</b></td>
+        </tr>`).join('') : `<tr><td colspan="7" style="text-align:center;padding:20px;color:#64748b;">No checkouts recorded yet.</td></tr>`}
+      </tbody>
+      <tfoot><tr>
+        <td colspan="5">GRAND TOTAL (${rows.length} Checkouts)</td>
+        <td class="num">${totalUnits.toLocaleString()}</td>
+        <td class="num">${fmtTZS(totalRev)}</td>
+      </tr></tfoot>
+    </table>`;
+  openPDFWindow(`Checkout_Ledger_${todayDDMMYYYY().replace(/\//g,'-')}`, html);
+}
+
+function printSingleReceiptPDF(receiptNo) {
+  const c = state.checkouts.find(x => x.receiptNo === receiptNo);
+  if (!c) return;
+  const html = `
+    <div class="pdf-head">
+      <div>
+        <h1>Checkout Receipt — ${esc(c.receiptNo)}</h1>
+        <div class="sub">Customer: <b>${esc(c.customer)}</b> · Payment: <b>${esc(c.payment)}</b></div>
+      </div>
+      <div class="pdf-meta">Date: <b>${esc(c.date)} ${esc(c.time)}</b></div>
+    </div>
+    <table>
+      <thead><tr><th class="num">#</th><th>Item</th><th>Category</th><th class="num">Qty</th><th class="num">Unit Price (TZS)</th><th class="num">Line Total (TZS)</th></tr></thead>
+      <tbody>
+        ${c.lines.map((l, idx) => `<tr>
+          <td class="num">${idx + 1}</td>
+          <td><b>${esc(l.name)}</b></td>
+          <td>${esc(l.cat)}</td>
+          <td class="num">${l.qty}</td>
+          <td class="num">${fmtTZS(l.unitPrice)}</td>
+          <td class="num"><b>${fmtTZS(l.lineTotal)}</b></td>
+        </tr>`).join('')}
+      </tbody>
+      <tfoot><tr>
+        <td colspan="3">TOTAL PAID (${esc(c.payment)})</td>
+        <td class="num">${c.totalUnits}</td>
+        <td class="num">—</td>
+        <td class="num" style="font-size:13px;color:#15803d;">${fmtTZS(c.totalAmount)}</td>
+      </tr></tfoot>
+    </table>
+    ${c.note ? `<p><b>Note:</b> ${esc(c.note)}</p>` : ''}`;
+  openPDFWindow(`Receipt_${c.receiptNo}`, html);
+}
+
+function printActionSheetPDF() {
+  const lowOut = state.items.filter(x => x.remainingQty <= 3);
+  const verify = state.items.filter(x => x.verify);
+
+  const html = `
+    <div class="pdf-head">
+      <div>
+        <h1>Low Stock &amp; Notebook Verification Action Sheet</h1>
+        <div class="sub">Items needing restock (≤ 3 remaining) + Yellow rows from Stock_List.xlsx</div>
+      </div>
+      <div class="pdf-meta">Date: <b>${todayDDMMYYYY()} ${nowTime()}</b></div>
+    </div>
+
+    <h2>1. Low Stock &amp; Out of Stock Items (${lowOut.length})</h2>
+    <table>
+      <thead><tr><th class="num">#</th><th>Item Name</th><th>Category</th><th class="num">Opening</th><th class="num">Remaining</th><th>Status</th></tr></thead>
+      <tbody>
+        ${lowOut.map(x => `<tr>
+          <td class="num">${x.id}</td>
+          <td><b>${esc(x.name)}</b></td>
+          <td>${esc(x.cat)}</td>
+          <td class="num">${x.openingQty}</td>
+          <td class="num"><b>${x.remainingQty}</b></td>
+          <td>${x.remainingQty <= 0 ? '<span class="badge out">OUT OF STOCK</span>' : '<span class="badge low">LOW STOCK</span>'}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+
+    <h2>2. Notebook Handwriting Verification Checklist (${verify.length} Yellow Rows)</h2>
+    <table>
+      <thead><tr><th class="num">#</th><th>Transcribed Item Name</th><th>Category</th><th class="num">Qty</th><th>Verified (✓)</th><th>Correction Notes</th></tr></thead>
+      <tbody>
+        ${verify.map(x => `<tr class="verify">
+          <td class="num">${x.id}</td>
+          <td><b>${esc(x.name)}</b></td>
+          <td>${esc(x.cat)}</td>
+          <td class="num">${x.remainingQty}</td>
+          <td style="text-align:center;">☐</td>
+          <td style="width:180px;"></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>`;
+  openPDFWindow(`LowStock_Verification_${todayDDMMYYYY().replace(/\//g,'-')}`, html);
+}
+
+/* ============================================================================
+   CSV EXPORTS
+   ============================================================================ */
+function downloadCSV(filename, headers, rows) {
+  const escCSV = v => {
+    const s = String(v ?? '');
+    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  const csv = [headers.map(escCSV).join(','), ...rows.map(r => r.map(escCSV).join(','))].join('\r\n');
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  showToast(`Downloaded ${filename}`);
+}
+
+function exportStockCSV() {
+  const headers = ['#', 'Item', 'Category', 'Opening Qty', 'Checked Out', 'Remaining Qty', 'Unit Price (TZS)', 'Stock Value (TZS)', 'Needs Verification'];
+  const rows = state.items.map(x => [x.id, x.name, x.cat, x.openingQty, x.checkedOutQty, x.remainingQty, x.price || 0, x.remainingQty * (x.price || 0), x.verify ? 'YES' : 'NO']);
+  downloadCSV(`stock_dashboard_${todayDDMMYYYY().replace(/\//g,'-')}.csv`, headers, rows);
+}
+
+function exportCheckoutsCSV() {
+  const headers = ['Receipt #', 'Date', 'Time', 'Customer', 'Payment', 'Items', 'Total Units', 'Total Amount (TZS)', 'Note'];
+  const rows = state.checkouts.map(c => [
+    c.receiptNo, c.date, c.time, c.customer, c.payment,
+    c.lines.map(l => `${l.name} x${l.qty}`).join('; '),
+    c.totalUnits, c.totalAmount, c.note || ''
+  ]);
+  downloadCSV(`checkout_history_${todayDDMMYYYY().replace(/\//g,'-')}.csv`, headers, rows);
+}
+
+/* ============================================================================
+   BOOT
+   ============================================================================ */
+function renderAll() {
+  renderKPIs();
+  if (activeTab === 'inventory') renderInventory();
+  if (activeTab === 'checkout') renderPOS();
+  if (activeTab === 'reports') renderReports();
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  loadState();
+  populateCategorySelects();
+  renderAll();
+});
+</script>
+</body>
+</html>
